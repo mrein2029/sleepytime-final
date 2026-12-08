@@ -65,7 +65,7 @@
 
     .cloud {
       position: absolute;
-      left: -20rem;
+      left: -22rem;
       width: 14rem;
       height: 4rem;
       border-radius: 4rem;
@@ -82,8 +82,30 @@
       border-radius: 50%;
     }
 
-    .cloud::before { width: 6rem; height: 6rem; top: -3rem; left: 2rem; }
-    .cloud::after  { width: 8rem; height: 8rem; top: -4.5rem; left: 5.5rem; }
+    /* classic puffy: two bumps */
+    .c1::before { width: 6rem; height: 6rem; top: -3rem; left: 2rem; }
+    .c1::after  { width: 8rem; height: 8rem; top: -4.5rem; left: 5.5rem; }
+
+    /* long flat streak */
+    .c2 { width: 20rem; height: 2.6rem; }
+    .c2::before { width: 5rem; height: 4rem; top: -1.8rem; left: 4rem; }
+    .c2::after  { width: 7rem; height: 4.5rem; top: -2.2rem; left: 10rem; }
+
+    /* tall cumulus: big center bump */
+    .c3 { width: 12rem; height: 4.5rem; }
+    .c3::before { width: 5rem; height: 5rem; top: -2rem; left: 0.8rem; }
+    .c3::after  { width: 8.5rem; height: 9rem; top: -6.5rem; left: 3rem; box-shadow: 4.5rem 3rem 0 -1.5rem #fff; }
+
+    /* small round puff */
+    .c4 { width: 7rem; height: 3rem; }
+    .c4::before { width: 3.5rem; height: 3.5rem; top: -1.8rem; left: 0.8rem; }
+    .c4::after  { width: 4.5rem; height: 4.5rem; top: -2.6rem; left: 2.4rem; }
+
+    /* lumpy: three bumps */
+    .c5 { width: 17rem; height: 3.8rem; }
+    .c5::before { width: 5.5rem; height: 5.5rem; top: -2.8rem; left: 1.5rem;
+                  box-shadow: 9rem 0.6rem 0 -0.6rem #fff; }
+    .c5::after  { width: 6.5rem; height: 6.5rem; top: -4rem; left: 5.5rem; }
 
     @keyframes drift {
       from { transform: translateX(0) scale(var(--s, 1)); }
@@ -178,15 +200,21 @@
     <span style="top:88%;left:66%;animation-delay:.3s"></span>
   </div>
   <div class="clouds" aria-hidden="true">
-    <div class="cloud" style="top:12%;--s:1;animation-duration:70s;animation-delay:-10s"></div>
-    <div class="cloud" style="top:30%;--s:.6;animation-duration:95s;animation-delay:-55s"></div>
-    <div class="cloud" style="top:52%;--s:1.3;animation-duration:110s;animation-delay:-30s"></div>
-    <div class="cloud" style="top:70%;--s:.8;animation-duration:80s;animation-delay:-65s"></div>
-    <div class="cloud" style="top:88%;--s:1.1;animation-duration:100s;animation-delay:-85s"></div>
-    <div class="cloud" style="top:20%;--s:.7;animation-duration:85s;animation-delay:-40s"></div>
-    <div class="cloud" style="top:42%;--s:.9;animation-duration:120s;animation-delay:-100s"></div>
+    <div class="cloud c1" style="top:4%;--s:1;animation-duration:70s;animation-delay:-10s"></div>
+    <div class="cloud c4" style="top:9%;--s:0.9;animation-duration:55s;animation-delay:-30s"></div>
+    <div class="cloud c2" style="top:16%;--s:1;animation-duration:95s;animation-delay:-60s"></div>
+    <div class="cloud c3" style="top:24%;--s:0.8;animation-duration:110s;animation-delay:-20s"></div>
+    <div class="cloud c5" style="top:33%;--s:0.7;animation-duration:85s;animation-delay:-50s"></div>
+    <div class="cloud c4" style="top:40%;--s:1.1;animation-duration:60s;animation-delay:-5s"></div>
+    <div class="cloud c1" style="top:47%;--s:0.6;animation-duration:100s;animation-delay:-80s"></div>
+    <div class="cloud c2" style="top:55%;--s:0.9;animation-duration:75s;animation-delay:-35s"></div>
+    <div class="cloud c3" style="top:63%;--s:1;animation-duration:120s;animation-delay:-90s"></div>
+    <div class="cloud c4" style="top:70%;--s:0.8;animation-duration:65s;animation-delay:-45s"></div>
+    <div class="cloud c5" style="top:78%;--s:1;animation-duration:90s;animation-delay:-15s"></div>
+    <div class="cloud c1" style="top:82%;--s:0.9;animation-duration:80s;animation-delay:-65s"></div>
+    <div class="cloud c2" style="top:1%;--s:0.7;animation-duration:105s;animation-delay:-40s"></div>
+    <div class="cloud c4" style="top:58%;--s:0.6;animation-duration:70s;animation-delay:-55s"></div>
   </div>
-
   <section class="problem" aria-label="Project overview">
     <article>
       <h2>The problem</h2>
