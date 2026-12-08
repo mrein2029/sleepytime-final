@@ -7,10 +7,10 @@
   <style>
     :root {
       --ink: #26305a;
-      --ink-soft: #4a5687;
-      --card: rgba(255, 255, 255, 0.55);
+      --ink-soft: #2e3a6b;
+      --card: rgba(255, 255, 255, 0.78);
       --card-border: rgba(255, 255, 255, 0.8);
-      --accent: #7b6fc4;
+      --accent: #4b3fa0;
     }
 
     * { box-sizing: border-box; }
@@ -25,7 +25,7 @@
       text-align: center;
       font-family: system-ui, sans-serif;
       background:
-        linear-gradient(180deg, #86a6e0 0%, #9fb8ea 45%, #b9c6f0 80%, #c9caf0 100%);
+        linear-gradient(180deg, #4f74c0 0%, #678acf 45%, #849ddb 80%, #97a6e0 100%);
       background-attachment: fixed;
       position: relative;
       overflow-x: hidden;
@@ -70,8 +70,7 @@
       height: 4rem;
       border-radius: 4rem;
       background: #fff;
-      opacity: 0.85;
-      filter: blur(2px);
+      filter: drop-shadow(0 6px 0 rgba(170, 190, 230, 0.55)) drop-shadow(0 10px 18px rgba(40, 60, 120, 0.18));
       animation: drift linear infinite;
     }
 
@@ -180,10 +179,12 @@
   </div>
   <div class="clouds" aria-hidden="true">
     <div class="cloud" style="top:12%;--s:1;animation-duration:70s;animation-delay:-10s"></div>
-    <div class="cloud" style="top:30%;--s:.6;opacity:.7;animation-duration:95s;animation-delay:-55s"></div>
-    <div class="cloud" style="top:52%;--s:1.3;opacity:.6;animation-duration:110s;animation-delay:-30s"></div>
+    <div class="cloud" style="top:30%;--s:.6;animation-duration:95s;animation-delay:-55s"></div>
+    <div class="cloud" style="top:52%;--s:1.3;animation-duration:110s;animation-delay:-30s"></div>
     <div class="cloud" style="top:70%;--s:.8;animation-duration:80s;animation-delay:-65s"></div>
-    <div class="cloud" style="top:88%;--s:1.1;opacity:.75;animation-duration:100s;animation-delay:-85s"></div>
+    <div class="cloud" style="top:88%;--s:1.1;animation-duration:100s;animation-delay:-85s"></div>
+    <div class="cloud" style="top:20%;--s:.7;animation-duration:85s;animation-delay:-40s"></div>
+    <div class="cloud" style="top:42%;--s:.9;animation-duration:120s;animation-delay:-100s"></div>
   </div>
 
   <section class="problem" aria-label="Project overview">
