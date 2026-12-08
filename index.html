@@ -5,35 +5,77 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sleepytime</title>
   <style>
+    :root {
+      --ink: #26305a;
+      --ink-soft: #4a5687;
+      --card: rgba(255, 255, 255, 0.55);
+      --card-border: rgba(255, 255, 255, 0.8);
+      --accent: #7b6fc4;
+    }
+
+    * { box-sizing: border-box; }
+
     body {
       margin: 0;
       min-height: 100vh;
       min-height: 100svh;
       display: flex;
       flex-direction: column;
-      background: #11172b;
-      color: #f9f1e5;
+      color: var(--ink);
       text-align: center;
       font-family: system-ui, sans-serif;
+      background:
+        radial-gradient(ellipse at 85% 8%, rgba(255, 248, 220, 0.9) 0, rgba(255, 248, 220, 0) 18rem),
+        linear-gradient(180deg, #b9cdf2 0%, #cfdcf7 45%, #e3e4fa 80%, #ece6f8 100%);
+      background-attachment: fixed;
+      position: relative;
+      overflow-x: hidden;
     }
 
-    main {
-      flex: 1;
-      display: grid;
-      place-items: center;
-      padding: 2rem 1rem;
+    /* soft twinkling stars */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
     }
 
-    h1 {
-      margin: 0;
-      font: 400 clamp(2.75rem, 10vw, 7rem) Georgia, serif;
-      letter-spacing: -0.04em;
+    .stars span {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 6px 2px rgba(255, 255, 255, 0.8);
+      animation: twinkle 4s ease-in-out infinite;
     }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; }
+      50% { opacity: 1; }
+    }
+
+    /* crescent moon */
+    .moon {
+      position: fixed;
+      top: 2.5rem;
+      right: 6vw;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      box-shadow: -16px 8px 0 0 #fff6d8;
+      filter: drop-shadow(0 0 18px rgba(255, 240, 190, 0.9));
+      transform: rotate(-20deg);
+      z-index: 0;
+    }
+
+    .problem, main, footer { position: relative; z-index: 1; }
 
     .problem {
+      width: 100%;
       max-width: 44rem;
       margin: 0 auto;
-      padding: 2.5rem 1.25rem 1rem;
+      padding: 3rem 1.25rem 1rem;
       display: grid;
       gap: 1rem;
       text-align: left;
@@ -41,9 +83,12 @@
 
     .problem article {
       padding: 1.25rem 1.5rem;
-      border: 1px solid #343c53;
-      border-radius: 12px;
-      background: #182038;
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 8px 24px rgba(90, 100, 170, 0.12);
     }
 
     .problem h2 {
@@ -51,7 +96,7 @@
       font: 600 0.8rem system-ui, sans-serif;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #e9c46a;
+      color: var(--accent);
     }
 
     .problem p {
@@ -60,15 +105,58 @@
       line-height: 1.6;
     }
 
+    main {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      align-content: center;
+      gap: 0.75rem;
+      padding: 3rem 1rem;
+    }
+
+    h1 {
+      margin: 0;
+      font: italic 400 clamp(2.75rem, 10vw, 7rem) Georgia, serif;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      text-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
+    }
+
+    .zzz {
+      margin: 0;
+      font: italic 1.25rem Georgia, serif;
+      color: var(--ink-soft);
+      letter-spacing: 0.3em;
+    }
+
     footer {
       padding: 1.5rem 1rem;
-      border-top: 1px solid #343c53;
-      color: #c2cbdf;
+      border-top: 1px solid rgba(255, 255, 255, 0.7);
+      color: var(--ink-soft);
       overflow-wrap: anywhere;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .stars span { animation: none; opacity: 0.7; }
     }
   </style>
 </head>
 <body>
+  <div class="stars" aria-hidden="true">
+    <span style="top:8%;left:10%;animation-delay:0s"></span>
+    <span style="top:14%;left:32%;animation-delay:1.2s"></span>
+    <span style="top:6%;left:55%;animation-delay:2.1s"></span>
+    <span style="top:22%;left:72%;animation-delay:.6s"></span>
+    <span style="top:30%;left:5%;animation-delay:2.8s"></span>
+    <span style="top:40%;left:92%;animation-delay:1.7s"></span>
+    <span style="top:55%;left:15%;animation-delay:.9s"></span>
+    <span style="top:62%;left:84%;animation-delay:3.2s"></span>
+    <span style="top:75%;left:40%;animation-delay:2.4s"></span>
+    <span style="top:82%;left:8%;animation-delay:1.4s"></span>
+    <span style="top:88%;left:66%;animation-delay:.3s"></span>
+  </div>
+  <div class="moon" aria-hidden="true"></div>
+
   <section class="problem" aria-label="Project overview">
     <article>
       <h2>The problem</h2>
@@ -85,6 +173,7 @@
   </section>
   <main>
     <h1>Sleepytime</h1>
+    <p class="zzz" aria-hidden="true">z z z</p>
   </main>
   <footer>Maya Reinemann</footer>
 </body>
