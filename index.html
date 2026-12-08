@@ -25,8 +25,7 @@
       text-align: center;
       font-family: system-ui, sans-serif;
       background:
-        radial-gradient(ellipse at 85% 8%, rgba(255, 248, 220, 0.9) 0, rgba(255, 248, 220, 0) 18rem),
-        linear-gradient(180deg, #b9cdf2 0%, #cfdcf7 45%, #e3e4fa 80%, #ece6f8 100%);
+        linear-gradient(180deg, #86a6e0 0%, #9fb8ea 45%, #b9c6f0 80%, #c9caf0 100%);
       background-attachment: fixed;
       position: relative;
       overflow-x: hidden;
@@ -55,18 +54,41 @@
       50% { opacity: 1; }
     }
 
-    /* crescent moon */
-    .moon {
+    /* drifting clouds */
+    .clouds {
       position: fixed;
-      top: 2.5rem;
-      right: 6vw;
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      box-shadow: -16px 8px 0 0 #fff6d8;
-      filter: drop-shadow(0 0 18px rgba(255, 240, 190, 0.9));
-      transform: rotate(-20deg);
+      inset: 0;
+      pointer-events: none;
       z-index: 0;
+      overflow: hidden;
+    }
+
+    .cloud {
+      position: absolute;
+      left: -20rem;
+      width: 14rem;
+      height: 4rem;
+      border-radius: 4rem;
+      background: #fff;
+      opacity: 0.85;
+      filter: blur(2px);
+      animation: drift linear infinite;
+    }
+
+    .cloud::before,
+    .cloud::after {
+      content: "";
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
+    }
+
+    .cloud::before { width: 6rem; height: 6rem; top: -3rem; left: 2rem; }
+    .cloud::after  { width: 8rem; height: 8rem; top: -4.5rem; left: 5.5rem; }
+
+    @keyframes drift {
+      from { transform: translateX(0) scale(var(--s, 1)); }
+      to   { transform: translateX(calc(100vw + 40rem)) scale(var(--s, 1)); }
     }
 
     .problem, main, footer { position: relative; z-index: 1; }
@@ -138,6 +160,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .stars span { animation: none; opacity: 0.7; }
+      .cloud { animation-play-state: paused; }
     }
   </style>
 </head>
@@ -155,7 +178,13 @@
     <span style="top:82%;left:8%;animation-delay:1.4s"></span>
     <span style="top:88%;left:66%;animation-delay:.3s"></span>
   </div>
-  <div class="moon" aria-hidden="true"></div>
+  <div class="clouds" aria-hidden="true">
+    <div class="cloud" style="top:12%;--s:1;animation-duration:70s;animation-delay:-10s"></div>
+    <div class="cloud" style="top:30%;--s:.6;opacity:.7;animation-duration:95s;animation-delay:-55s"></div>
+    <div class="cloud" style="top:52%;--s:1.3;opacity:.6;animation-duration:110s;animation-delay:-30s"></div>
+    <div class="cloud" style="top:70%;--s:.8;animation-duration:80s;animation-delay:-65s"></div>
+    <div class="cloud" style="top:88%;--s:1.1;opacity:.75;animation-duration:100s;animation-delay:-85s"></div>
+  </div>
 
   <section class="problem" aria-label="Project overview">
     <article>
