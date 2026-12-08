@@ -4,185 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sleepytime</title>
-  <style>
-    :root {
-      --ink: #26305a;
-      --ink-soft: #2e3a6b;
-      --card: rgba(255, 255, 255, 0.78);
-      --card-border: rgba(255, 255, 255, 0.8);
-      --accent: #4b3fa0;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100svh;
-      display: flex;
-      flex-direction: column;
-      color: var(--ink);
-      text-align: center;
-      font-family: system-ui, sans-serif;
-      background:
-        linear-gradient(180deg, #4f74c0 0%, #678acf 45%, #849ddb 80%, #97a6e0 100%);
-      background-attachment: fixed;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    /* soft twinkling stars */
-    .stars {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .stars span {
-      position: absolute;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: #fff;
-      box-shadow: 0 0 6px 2px rgba(255, 255, 255, 0.8);
-      animation: twinkle 4s ease-in-out infinite;
-    }
-
-    @keyframes twinkle {
-      0%, 100% { opacity: 0.25; }
-      50% { opacity: 1; }
-    }
-
-    /* drifting clouds */
-    .clouds {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .cloud { position:absolute; left:-24rem; width:calc(15rem * var(--k,1)); overflow:visible;
-      filter: drop-shadow(0 8px 0 rgba(160,180,225,.45)) drop-shadow(0 14px 20px rgba(40,60,120,.18));
-      animation: drift linear infinite; }
-    @keyframes drift {
-      from { transform: translateX(0) scale(var(--s, 1)); }
-      to   { transform: translateX(calc(100vw + 40rem)) scale(var(--s, 1)); }
-    }
-
-    .problem, main, footer { position: relative; z-index: 1; }
-
-    .problem {
-      width: 100%;
-      max-width: 44rem;
-      margin: 0 auto;
-      padding: 3rem 1.25rem 1rem;
-      display: grid;
-      gap: 1rem;
-      text-align: left;
-    }
-
-    .problem article {
-      padding: 1.25rem 1.5rem;
-      border: 1px solid var(--card-border);
-      border-radius: 20px;
-      background: var(--card);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      box-shadow: 0 8px 24px rgba(90, 100, 170, 0.12);
-    }
-
-    .problem h2 {
-      margin: 0 0 0.4rem;
-      font: 600 0.8rem system-ui, sans-serif;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-
-    .problem p {
-      margin: 0;
-      font-size: 1.1rem;
-      line-height: 1.6;
-    }
-
-    main {
-      flex: 1;
-      display: grid;
-      place-items: center;
-      align-content: center;
-      gap: 0.75rem;
-      padding: 3rem 1rem;
-    }
-
-    h1 {
-      margin: 0;
-      font: italic 400 clamp(2.75rem, 10vw, 7rem) Georgia, serif;
-      letter-spacing: -0.03em;
-      color: var(--ink);
-      text-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
-    }
-
-    .zzz {
-      margin: 0;
-      font: italic 1.25rem Georgia, serif;
-      color: var(--ink-soft);
-      letter-spacing: 0.3em;
-    }
-
-    footer {
-      padding: 1.5rem 1rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.7);
-      color: var(--ink-soft);
-      overflow-wrap: anywhere;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .stars span { animation: none; opacity: 0.7; }
-      .cloud { animation-play-state: paused; }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="stars" aria-hidden="true">
-    <span style="top:8%;left:10%;animation-delay:0s"></span>
-    <span style="top:14%;left:32%;animation-delay:1.2s"></span>
-    <span style="top:6%;left:55%;animation-delay:2.1s"></span>
-    <span style="top:22%;left:72%;animation-delay:.6s"></span>
-    <span style="top:30%;left:5%;animation-delay:2.8s"></span>
-    <span style="top:40%;left:92%;animation-delay:1.7s"></span>
-    <span style="top:55%;left:15%;animation-delay:.9s"></span>
-    <span style="top:62%;left:84%;animation-delay:3.2s"></span>
-    <span style="top:75%;left:40%;animation-delay:2.4s"></span>
-    <span style="top:82%;left:8%;animation-delay:1.4s"></span>
-    <span style="top:88%;left:66%;animation-delay:.3s"></span>
-  </div>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe7fb"/></linearGradient><symbol id="p1" viewBox="0 0 240 140" overflow="visible"><path fill="url(#cg)" d="M45 100 A30 30 0 0 1 42 40 A42 42 0 0 1 120 28 A34 34 0 0 1 168 58 A24 24 0 0 1 150 102 A28 28 0 0 1 100 106 A28 28 0 0 1 45 100 Z"/></symbol><symbol id="p2" viewBox="0 0 240 140" overflow="visible"><path fill="url(#cg)" d="M30 80 A22 22 0 0 1 40 42 A30 30 0 0 1 95 30 A36 36 0 0 1 165 36 A26 26 0 0 1 215 60 A20 20 0 0 1 200 92 A30 30 0 0 1 145 96 A30 30 0 0 1 85 96 A28 28 0 0 1 30 80 Z"/></symbol><symbol id="p3" viewBox="0 0 240 140" overflow="visible"><path fill="url(#cg)" d="M40 110 A26 26 0 0 1 36 62 A34 34 0 0 1 80 26 A38 38 0 0 1 140 44 A26 26 0 0 1 150 96 A30 30 0 0 1 95 122 A30 30 0 0 1 40 110 Z"/></symbol></defs></svg>
-  <div class="clouds" aria-hidden="true">
-    <svg class="cloud" viewBox="0 0 240 140" style="top:3%;--k:1.0;animation-duration:90s;animation-delay:-10s"><use href="#p1"/></svg>
-    <svg class="cloud" viewBox="0 0 240 140" style="top:14%;--k:0.75;animation-duration:75s;animation-delay:-50s"><use href="#p2"/></svg>
-    <svg class="cloud" viewBox="0 0 240 140" style="top:26%;--k:1.1;animation-duration:110s;animation-delay:-80s"><use href="#p3"/></svg>
-    <svg class="cloud" viewBox="0 0 240 140" style="top:38%;--k:0.65;animation-duration:65s;animation-delay:-20s"><use href="#p1"/></svg>
-    <svg class="cloud" viewBox="0 0 240 140" style="top:50%;--k:0.95;animation-duration:95s;animation-delay:-60s"><use href="#p2"/></svg>
-    <svg class="cloud" viewBox="0 0 240 140" style="top:61%;--k:0.8;animation-duration:80s;animation-delay:-35s"><use href="#p3"/></svg>
-    <svg class="cloud" viewBox="0 0 240 140" style="top:72%;--k:1.05;animation-duration:105s;animation-delay:-5s"><use href="#p1"/></svg>
-    <svg class="cloud" viewBox="0 0 240 140" style="top:80%;--k:0.7;animation-duration:70s;animation-delay:-45s"><use href="#p2"/></svg>
-    <svg class="cloud" viewBox="0 0 240 140" style="top:8%;--k:0.6;animation-duration:60s;animation-delay:-25s"><use href="#p3"/></svg>
-    <svg class="cloud" viewBox="0 0 240 140" style="top:44%;--k:0.85;animation-duration:100s;animation-delay:-95s"><use href="#p1"/></svg>
-  </div>
+  <nav class="site-nav" aria-label="Main">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="checklist.html">Checklist</a>
+    <a href="calendar.html">Calendar</a>
+  </nav>
 
   <section class="problem" aria-label="Project overview">
-    <article>
-      <h2>The problem</h2>
+    <article class="card">
+      <h2 class="label">The problem</h2>
       <p>People are not getting enough sleep.</p>
     </article>
-    <article>
-      <h2>How I found it</h2>
+    <article class="card">
+      <h2 class="label">How I found it</h2>
       <p>I've experienced it myself, whether it was staying up late cramming for a test or mindlessly scrolling on my phone.</p>
     </article>
-    <article>
-      <h2>What "fixed" looks like</h2>
+    <article class="card">
+      <h2 class="label">What "fixed" looks like</h2>
       <p>I would feel more awake during the day. I would get things done and be more efficient with my time.</p>
     </article>
   </section>
@@ -191,5 +32,6 @@
     <p class="zzz" aria-hidden="true">z z z</p>
   </main>
   <footer>Maya Reinemann</footer>
+  <script src="sky.js"></script>
 </body>
 </html>

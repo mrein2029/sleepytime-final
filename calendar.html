@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sleep Calendar · Sleepytime</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="checklist.html">Checklist</a>
+    <a href="calendar.html" aria-current="page">Calendar</a>
+  </nav>
+
+  <main class="tool">
+    <h1>Sleep Calendar</h1>
+    <p class="intro">Tap a day to log how much you slept and how awake you felt.</p>
+
+    <section class="card" aria-label="Calendar">
+      <div class="cal-head">
+        <button class="btn ghost" type="button" id="prev" aria-label="Previous month">&larr;</button>
+        <h2 id="month-label" aria-live="polite"></h2>
+        <button class="btn ghost" type="button" id="next" aria-label="Next month">&rarr;</button>
+      </div>
+      <div class="cal-grid" id="grid"></div>
+      <div class="legend">
+        <span><i style="background:var(--good)"></i>8+ hours</span>
+        <span><i style="background:var(--ok)"></i>6–8 hours</span>
+        <span><i style="background:var(--low)"></i>Under 6</span>
+        <span>★ Finished checklist</span>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="log-title">
+      <h2 class="label" id="log-title">Log for <span id="sel-label"></span></h2>
+      <form class="log-form" id="log-form">
+        <div class="row">
+          <label>Hours slept
+            <input type="number" id="hours" min="0" max="16" step="0.5" placeholder="e.g. 7.5">
+          </label>
+          <label>Bedtime
+            <input type="time" id="bedtime" style="padding:.5rem .75rem;border:1px solid rgba(38,48,90,.25);border-radius:10px;background:#fff">
+          </label>
+        </div>
+        <div>
+          <span style="font-weight:600;font-size:.95rem" id="awake-label">How awake did you feel? (1 = exhausted, 5 = great)</span>
+          <div class="awake-scale" role="group" aria-labelledby="awake-label" id="awake">
+            <button type="button" data-v="1" aria-pressed="false">1</button>
+            <button type="button" data-v="2" aria-pressed="false">2</button>
+            <button type="button" data-v="3" aria-pressed="false">3</button>
+            <button type="button" data-v="4" aria-pressed="false">4</button>
+            <button type="button" data-v="5" aria-pressed="false">5</button>
+          </div>
+        </div>
+        <label>Notes
+          <textarea id="note" rows="2" maxlength="200" placeholder="Stayed up studying, scrolled too long…"></textarea>
+        </label>
+        <div class="form-actions">
+          <button class="btn" type="submit">Save</button>
+          <button class="btn ghost" type="button" id="clear">Clear day</button>
+        </div>
+        <p class="saved-msg" id="saved" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="stats-title">
+      <h2 class="label" id="stats-title">This month</h2>
+      <div class="stats">
+        <div><strong id="avg-hours">–</strong><span>avg hours</span></div>
+        <div><strong id="avg-awake">–</strong><span>avg awake</span></div>
+        <div><strong id="routine-days">0</strong><span>checklist nights</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Maya Reinemann</footer>
+  <script src="sky.js"></script>
+  <script>
+    const LOG_KEY = 'sleepytime-log';
+    const load = () => { try { return JSON.parse(localStorage.getItem(LOG_KEY)) || {}; } catch { return {}; } };
+    const save = log => localStorage.setItem(LOG_KEY, JSON.stringify(log));
+    const keyOf = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+    const today = new Date();
+    let view = new Date(today.getFullYear(), today.getMonth(), 1);
+    let selected = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    let awake = null;
+
+    const grid = document.getElementById('grid');
+
+    function hrsClass(h) { return h >= 8 ? 'good' : h >= 6 ? 'ok' : 'low'; }
+
+    function renderCalendar() {
+      const log = load();
+      document.getElementById('month-label').textContent =
+        view.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+      grid.innerHTML = '';
+      ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach(d => {
+        const el = document.createElement('div');
+        el.className = 'dow';
+        el.textContent = d;
+        grid.append(el);
+      });
+      const first = view.getDay();
+      const days = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+      for (let i = 0; i < first; i++) {
+        const el = document.createElement('div');
+        el.className = 'day empty';
+        grid.append(el);
+      }
+      let hSum = 0, hN = 0, aSum = 0, aN = 0, routine = 0;
+      for (let n = 1; n <= days; n++) {
+        const date = new Date(view.getFullYear(), view.getMonth(), n);
+        const key = keyOf(date);
+        const entry = log[key] || {};
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'day';
+        if (key === keyOf(today)) btn.classList.add('today');
+        if (key === keyOf(selected)) btn.classList.add('selected');
+        let desc = date.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+        btn.innerHTML = `<span class="num">${n}</span>`;
+        if (typeof entry.hours === 'number') {
+          btn.innerHTML += `<span class="hrs ${hrsClass(entry.hours)}">${entry.hours}h</span>`;
+          desc += `, ${entry.hours} hours`;
+          hSum += entry.hours; hN++;
+        }
+        if (entry.awake) { aSum += entry.awake; aN++; }
+        if (entry.routine) {
+          btn.innerHTML += '<span class="star" aria-hidden="true">★</span>';
+          desc += ', checklist finished';
+          routine++;
+        }
+        btn.setAttribute('aria-label', desc);
+        btn.addEventListener('click', () => { selected = date; renderCalendar(); fillForm(); });
+        grid.append(btn);
+      }
+      document.getElementById('avg-hours').textContent = hN ? (hSum / hN).toFixed(1) : '–';
+      document.getElementById('avg-awake').textContent = aN ? (aSum / aN).toFixed(1) : '–';
+      document.getElementById('routine-days').textContent = routine;
+    }
+
+    function setAwake(v) {
+      awake = v;
+      document.querySelectorAll('#awake button').forEach(b =>
+        b.setAttribute('aria-pressed', String(Number(b.dataset.v) === v)));
+    }
+
+    function fillForm() {
+      const entry = load()[keyOf(selected)] || {};
+      document.getElementById('sel-label').textContent =
+        selected.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+      document.getElementById('hours').value = entry.hours ?? '';
+      document.getElementById('bedtime').value = entry.bedtime ?? '';
+      document.getElementById('note').value = entry.note ?? '';
+      setAwake(entry.awake ?? null);
+      document.getElementById('saved').textContent = '';
+    }
+
+    document.querySelectorAll('#awake button').forEach(b =>
+      b.addEventListener('click', () => setAwake(awake === Number(b.dataset.v) ? null : Number(b.dataset.v))));
+
+    document.getElementById('log-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const log = load();
+      const key = keyOf(selected);
+      const h = document.getElementById('hours').value;
+      const entry = { ...(log[key] || {}) };
+      if (h === '') delete entry.hours; else entry.hours = Math.min(16, Math.max(0, Number(h)));
+      const bt = document.getElementById('bedtime').value;
+      if (bt) entry.bedtime = bt; else delete entry.bedtime;
+      const note = document.getElementById('note').value.trim();
+      if (note) entry.note = note; else delete entry.note;
+      if (awake) entry.awake = awake; else delete entry.awake;
+      log[key] = entry;
+      save(log);
+      renderCalendar();
+      document.getElementById('saved').textContent = 'Saved ✓';
+    });
+
+    document.getElementById('clear').addEventListener('click', () => {
+      const log = load();
+      delete log[keyOf(selected)];
+      save(log);
+      renderCalendar();
+      fillForm();
+      document.getElementById('saved').textContent = 'Day cleared';
+    });
+
+    document.getElementById('prev').addEventListener('click', () => {
+      view = new Date(view.getFullYear(), view.getMonth() - 1, 1); renderCalendar();
+    });
+    document.getElementById('next').addEventListener('click', () => {
+      view = new Date(view.getFullYear(), view.getMonth() + 1, 1); renderCalendar();
+    });
+
+    renderCalendar();
+    fillForm();
+  </script>
+</body>
+</html>

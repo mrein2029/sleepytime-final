@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bedtime Checklist · Sleepytime</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="checklist.html" aria-current="page">Checklist</a>
+    <a href="calendar.html">Calendar</a>
+  </nav>
+
+  <main class="tool">
+    <h1>Bedtime Checklist</h1>
+    <p class="intro">Check these off each night to wind down. It resets every morning.</p>
+
+    <section class="card" aria-labelledby="tonight">
+      <h2 class="label" id="tonight">Tonight · <span id="today-label"></span></h2>
+      <div class="progress-row">
+        <div class="progress" role="progressbar" aria-label="Checklist progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+        <span id="count">0 / 0</span>
+      </div>
+      <ul class="checklist" id="list"></ul>
+      <form class="add-row" id="add-form">
+        <label for="new-item" class="visually-hidden" style="position:absolute;left:-9999px">New checklist item</label>
+        <input type="text" id="new-item" placeholder="Add your own step…" maxlength="80">
+        <button class="btn" type="submit">Add</button>
+      </form>
+      <p class="celebrate" id="celebrate" aria-live="polite"></p>
+    </section>
+
+    <section class="card">
+      <h2 class="label">Start over</h2>
+      <p style="margin:0 0 .75rem">Bring back the original checklist steps.</p>
+      <button class="btn ghost" type="button" id="reset-items">Reset to default steps</button>
+    </section>
+  </main>
+
+  <footer>Maya Reinemann</footer>
+  <script src="sky.js"></script>
+  <script>
+    const DEFAULTS = [
+      'Finish studying by 10 PM',
+      'Put my phone away 30 minutes before bed',
+      'Set my alarm',
+      'Dim the lights',
+      'Read or relax for 10 minutes',
+      'In bed by my bedtime'
+    ];
+    const ITEMS_KEY = 'sleepytime-checklist-items';
+    const CHECKS_KEY = 'sleepytime-checklist-checks';
+    const LOG_KEY = 'sleepytime-log';
+
+    const todayKey = () => {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    };
+    const load = (k, fallback) => { try { return JSON.parse(localStorage.getItem(k)) ?? fallback; } catch { return fallback; } };
+    const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+    let items = load(ITEMS_KEY, DEFAULTS.slice());
+    let checks = load(CHECKS_KEY, { date: todayKey(), done: [] });
+    if (checks.date !== todayKey()) checks = { date: todayKey(), done: [] }; // new day, fresh list
+
+    document.getElementById('today-label').textContent =
+      new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+
+    const list = document.getElementById('list');
+
+    function render() {
+      list.innerHTML = '';
+      items.forEach((text, i) => {
+        const li = document.createElement('li');
+        const isDone = checks.done.includes(text);
+        li.className = isDone ? 'done' : '';
+        const label = document.createElement('label');
+        const box = document.createElement('input');
+        box.type = 'checkbox';
+        box.checked = isDone;
+        box.addEventListener('change', () => { li.className = box.checked ? 'done' : ''; toggle(text, box.checked); });
+        const span = document.createElement('span');
+        span.textContent = text;
+        label.append(box, span);
+        const rm = document.createElement('button');
+        rm.className = 'remove';
+        rm.type = 'button';
+        rm.innerHTML = '&times;';
+        rm.setAttribute('aria-label', `Remove "${text}"`);
+        rm.addEventListener('click', () => removeItem(i));
+        li.append(label, rm);
+        list.append(li);
+      });
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const done = items.filter(t => checks.done.includes(t)).length;
+      const pct = items.length ? Math.round(done / items.length * 100) : 0;
+      document.querySelector('.progress i').style.width = pct + '%';
+      document.querySelector('.progress').setAttribute('aria-valuenow', pct);
+      document.getElementById('count').textContent = `${done} / ${items.length}`;
+      const allDone = items.length > 0 && done === items.length;
+      document.getElementById('celebrate').textContent =
+        allDone ? 'All done! Sweet dreams. Tonight is marked on your calendar. ★' : '';
+      // mark today on the calendar when everything is checked
+      const log = load(LOG_KEY, {});
+      const key = todayKey();
+      log[key] = { ...(log[key] || {}), routine: allDone };
+      save(LOG_KEY, log);
+    }
+
+    function toggle(text, on) {
+      checks.done = checks.done.filter(t => t !== text);
+      if (on) checks.done.push(text);
+      save(CHECKS_KEY, checks);
+      updateProgress();
+    }
+
+    function removeItem(i) {
+      const [gone] = items.splice(i, 1);
+      checks.done = checks.done.filter(t => t !== gone);
+      save(ITEMS_KEY, items);
+      save(CHECKS_KEY, checks);
+      render();
+    }
+
+    document.getElementById('add-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const input = document.getElementById('new-item');
+      const text = input.value.trim();
+      if (!text || items.includes(text)) { input.value = ''; return; }
+      items.push(text);
+      save(ITEMS_KEY, items);
+      input.value = '';
+      render();
+    });
+
+    document.getElementById('reset-items').addEventListener('click', () => {
+      items = DEFAULTS.slice();
+      checks.done = checks.done.filter(t => items.includes(t));
+      save(ITEMS_KEY, items);
+      save(CHECKS_KEY, checks);
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
