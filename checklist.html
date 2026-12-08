@@ -17,6 +17,12 @@
     <h1>Bedtime Checklist</h1>
     <p class="intro">Check these off each night to wind down. It resets every morning.</p>
 
+    <section class="card" id="due-tomorrow" aria-labelledby="due-tomorrow-title" hidden>
+      <h2 class="label" id="due-tomorrow-title">Due tomorrow on Canvas</h2>
+      <ul class="due-list" id="due-tomorrow-list" style="margin-bottom:.5rem"></ul>
+      <p style="margin:0">Finish these early tonight so you aren't cramming past your bedtime.</p>
+    </section>
+
     <section class="card" aria-labelledby="tonight">
       <h2 class="label" id="tonight">Tonight · <span id="today-label"></span></h2>
       <div class="progress-row">
@@ -41,6 +47,7 @@
 
   <footer>Maya Reinemann</footer>
   <script src="sky.js"></script>
+  <script src="canvas.js"></script>
   <script>
     const DEFAULTS = [
       'Finish studying by 10 PM',
@@ -147,6 +154,26 @@
     });
 
     render();
+
+    // Canvas reminder: anything due tomorrow
+    (function () {
+      const t = new Date(); t.setDate(t.getDate() + 1);
+      const items = Canvas.byDay()[Canvas.dayKey(t)] || [];
+      if (!items.length) return;
+      const ul = document.getElementById('due-tomorrow-list');
+      items.forEach(it => {
+        const li = document.createElement('li');
+        const title = document.createElement('span');
+        title.className = 'due-title';
+        title.textContent = it.title;
+        const meta = document.createElement('span');
+        meta.className = 'due-meta';
+        meta.textContent = [it.course, Canvas.timeLabel(it)].filter(Boolean).join(' · ');
+        li.append(title, meta);
+        ul.append(li);
+      });
+      document.getElementById('due-tomorrow').hidden = false;
+    })();
   </script>
 </body>
 </html>

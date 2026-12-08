@@ -17,6 +17,32 @@
     <h1>Sleep Calendar</h1>
     <p class="intro">Tap a day to log how much you slept and how awake you felt.</p>
 
+    <section class="card" aria-labelledby="canvas-title">
+      <h2 class="label" id="canvas-title">Canvas assignments</h2>
+      <div id="canvas-connect">
+        <p style="margin:0 0 .6rem">Connect Canvas to see your due dates on this calendar.</p>
+        <ol class="steps">
+          <li>In Canvas, open <strong>Calendar</strong>.</li>
+          <li>At the bottom right, click <strong>Calendar Feed</strong> and copy the link.</li>
+          <li>Paste it here and press <strong>Connect</strong>.</li>
+        </ol>
+        <form class="add-row" id="canvas-form">
+          <label for="canvas-url" style="position:absolute;left:-9999px">Canvas calendar feed link</label>
+          <input type="text" id="canvas-url" placeholder="https://….instructure.com/feeds/calendars/user_….ics" autocomplete="off" spellcheck="false">
+          <button class="btn" type="submit">Connect</button>
+        </form>
+        <p class="hint">Your link stays in this browser. It's only used to load your Canvas calendar.</p>
+      </div>
+      <div id="canvas-connected" hidden>
+        <div id="due-soon"></div>
+        <div class="form-actions" style="margin-top:.75rem">
+          <button class="btn" type="button" id="canvas-sync">Sync now</button>
+          <button class="btn ghost" type="button" id="canvas-disconnect">Disconnect</button>
+        </div>
+      </div>
+      <p class="saved-msg" id="canvas-status" aria-live="polite" style="margin-top:.6rem"></p>
+    </section>
+
     <section class="card" aria-label="Calendar">
       <div class="cal-head">
         <button class="btn ghost" type="button" id="prev" aria-label="Previous month">&larr;</button>
@@ -29,11 +55,13 @@
         <span><i style="background:var(--ok)"></i>6–8 hours</span>
         <span><i style="background:var(--low)"></i>Under 6</span>
         <span>★ Finished checklist</span>
+        <span><b class="due-pill">2 due</b> Canvas assignments</span>
       </div>
     </section>
 
     <section class="card" aria-labelledby="log-title">
       <h2 class="label" id="log-title">Log for <span id="sel-label"></span></h2>
+      <div id="day-due"></div>
       <form class="log-form" id="log-form">
         <div class="row">
           <label>Hours slept
@@ -76,6 +104,7 @@
 
   <footer>Maya Reinemann</footer>
   <script src="sky.js"></script>
+  <script src="canvas.js"></script>
   <script>
     const LOG_KEY = 'sleepytime-log';
     const load = () => { try { return JSON.parse(localStorage.getItem(LOG_KEY)) || {}; } catch { return {}; } };
@@ -109,6 +138,7 @@
         el.className = 'day empty';
         grid.append(el);
       }
+      const dueMap = Canvas.byDay();
       let hSum = 0, hN = 0, aSum = 0, aN = 0, routine = 0;
       for (let n = 1; n <= days; n++) {
         const date = new Date(view.getFullYear(), view.getMonth(), n);
@@ -127,6 +157,11 @@
           hSum += entry.hours; hN++;
         }
         if (entry.awake) { aSum += entry.awake; aN++; }
+        const due = dueMap[key] || [];
+        if (due.length) {
+          btn.innerHTML += `<span class="due-pill">${due.length} due</span>`;
+          desc += `, ${due.length} assignment${due.length > 1 ? 's' : ''} due`;
+        }
         if (entry.routine) {
           btn.innerHTML += '<span class="star" aria-hidden="true">★</span>';
           desc += ', checklist finished';
@@ -156,7 +191,94 @@
       document.getElementById('note').value = entry.note ?? '';
       setAwake(entry.awake ?? null);
       document.getElementById('saved').textContent = '';
+      renderDayDue();
     }
+
+    function dueList(items, showDay) {
+      const ul = document.createElement('ul');
+      ul.className = 'due-list';
+      items.forEach(it => {
+        const li = document.createElement('li');
+        const title = document.createElement(it.link ? 'a' : 'span');
+        title.className = 'due-title';
+        title.textContent = it.title;
+        if (it.link) { title.href = it.link; title.target = '_blank'; title.rel = 'noopener'; }
+        const meta = document.createElement('span');
+        meta.className = 'due-meta';
+        const when = showDay
+          ? new Date(it.due).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }) + ' · ' + Canvas.timeLabel(it)
+          : Canvas.timeLabel(it);
+        meta.textContent = [it.course, when].filter(Boolean).join(' · ');
+        li.append(title, meta);
+        ul.append(li);
+      });
+      return ul;
+    }
+
+    function renderDayDue() {
+      const box = document.getElementById('day-due');
+      box.innerHTML = '';
+      const items = Canvas.byDay()[keyOf(selected)] || [];
+      if (!items.length) return;
+      const h = document.createElement('p');
+      h.className = 'due-head';
+      h.textContent = `Due this day (${items.length})`;
+      box.append(h, dueList(items, false));
+    }
+
+    // ---- Canvas connection ----
+    const status = msg => {
+      const el = document.getElementById('canvas-status');
+      el.textContent = msg;
+      el.classList.toggle('error', msg.startsWith('⚠'));
+    };
+
+    function renderCanvas() {
+      const data = Canvas.load();
+      document.getElementById('canvas-connect').hidden = !!data;
+      document.getElementById('canvas-connected').hidden = !data;
+      const box = document.getElementById('due-soon');
+      box.innerHTML = '';
+      if (!data) return;
+      const soon = Canvas.upcoming(7);
+      const h = document.createElement('p');
+      h.className = 'due-head';
+      h.textContent = soon.length ? `Due in the next 7 days (${soon.length})` : 'Nothing due in the next 7 days 🎉';
+      box.append(h);
+      if (soon.length) box.append(dueList(soon, true));
+      const synced = document.createElement('p');
+      synced.className = 'hint';
+      synced.textContent = 'Last synced ' + new Date(data.synced).toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+      box.append(synced);
+    }
+
+    async function doSync(url) {
+      status('Syncing with Canvas…');
+      try {
+        const data = await Canvas.sync(url);
+        status(`Synced ✓ ${data.items.length} assignment${data.items.length === 1 ? '' : 's'} from Canvas`);
+      } catch (err) {
+        status('⚠ ' + err.message);
+      }
+      renderCanvas();
+      renderCalendar();
+      renderDayDue();
+    }
+
+    document.getElementById('canvas-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const url = document.getElementById('canvas-url').value.trim();
+      if (!url) { status('Paste your Canvas Calendar Feed link first.'); return; }
+      doSync(url);
+    });
+    document.getElementById('canvas-sync').addEventListener('click', () => doSync(Canvas.load().url));
+    document.getElementById('canvas-disconnect').addEventListener('click', () => {
+      Canvas.disconnect();
+      status('Canvas disconnected.');
+      renderCanvas();
+      renderCalendar();
+      renderDayDue();
+    });
 
     document.querySelectorAll('#awake button').forEach(b =>
       b.addEventListener('click', () => setAwake(awake === Number(b.dataset.v) ? null : Number(b.dataset.v))));
@@ -197,6 +319,9 @@
 
     renderCalendar();
     fillForm();
+    renderCanvas();
+    const saved = Canvas.load();
+    if (saved && Date.now() - new Date(saved.synced) > 60 * 60 * 1000) doSync(saved.url);
   </script>
 </body>
 </html>

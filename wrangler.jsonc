@@ -1,0 +1,12 @@
+{
+  // Cloudflare Worker settings for the Sleepytime site.
+  // The pages (HTML, CSS, JS) are served as static files from this folder;
+  // worker.js only adds the /api/canvas helper used by the calendar.
+  "name": "sleepytime-final",
+  "main": "worker.js",
+  "compatibility_date": "2025-11-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS"
+  }
+}

@@ -144,6 +144,7 @@ h1 {
 /* ---------- tool pages ---------- */
 main.tool {
   display: block;
+  place-items: normal;
   width: 100%;
   max-width: 44rem;
   margin: 0 auto;
@@ -249,7 +250,26 @@ input[type="text"], input[type="number"], textarea {
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; text-align: center; }
 .stats strong { display: block; font: italic 1.8rem Georgia, serif; }
 .stats span { font-size: 0.85rem; color: var(--ink-soft); }
+.steps { margin: 0 0 .75rem; padding-left: 1.25rem; line-height: 1.7; }
+.hint { margin: .5rem 0 0; font-size: .85rem; color: var(--ink-soft); }
+.due-pill {
+  font-size: 0.62rem; font-weight: 700; line-height: 1.4;
+  padding: 0 0.35rem; border-radius: 999px;
+  background: var(--accent); color: #fff; white-space: nowrap;
+}
+.day.selected .due-pill { background: #fff; color: var(--ink); }
+.due-head { margin: 0 0 .4rem; font-weight: 700; }
+.due-list { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: .4rem; }
+.due-list li {
+  display: grid; gap: 2px; padding: .55rem .75rem; border-radius: 12px;
+  background: rgba(255, 255, 255, .75); border-left: 4px solid var(--accent);
+}
+.due-title { font-weight: 600; color: var(--ink); }
+a.due-title { text-decoration: underline; text-decoration-color: rgba(75, 63, 160, .4); text-underline-offset: 2px; }
+a.due-title:hover { color: var(--accent); }
+.due-meta { font-size: .85rem; color: var(--ink-soft); }
 .saved-msg { color: var(--good); font-weight: 600; min-height: 1.4em; margin: 0; }
+.saved-msg.error { color: #a8323d; }
 
 footer {
   padding: 1.5rem 1rem;
@@ -264,7 +284,7 @@ footer {
   .cal-grid { gap: 0.25rem; }
   .day { border-radius: 8px; }
   .log-form .row { grid-template-columns: 1fr; }
-  .day .hrs { font-size: 0.6rem; padding: 0 0.2rem; }
+  .day .hrs, .due-pill { font-size: 0.55rem; padding: 0 0.2rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
