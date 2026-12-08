@@ -30,6 +30,36 @@
       letter-spacing: -0.04em;
     }
 
+    .problem {
+      max-width: 44rem;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 1rem;
+      display: grid;
+      gap: 1rem;
+      text-align: left;
+    }
+
+    .problem article {
+      padding: 1.25rem 1.5rem;
+      border: 1px solid #343c53;
+      border-radius: 12px;
+      background: #182038;
+    }
+
+    .problem h2 {
+      margin: 0 0 0.4rem;
+      font: 600 0.8rem system-ui, sans-serif;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #e9c46a;
+    }
+
+    .problem p {
+      margin: 0;
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
     footer {
       padding: 1.5rem 1rem;
       border-top: 1px solid #343c53;
@@ -39,6 +69,20 @@
   </style>
 </head>
 <body>
+  <section class="problem" aria-label="Project overview">
+    <article>
+      <h2>The problem</h2>
+      <p>People are not getting enough sleep.</p>
+    </article>
+    <article>
+      <h2>How I found it</h2>
+      <p>I've experienced it myself, whether it was staying up late cramming for a test or mindlessly scrolling on my phone.</p>
+    </article>
+    <article>
+      <h2>What "fixed" looks like</h2>
+      <p>I would feel more awake during the day. I would get things done and be more efficient with my time.</p>
+    </article>
+  </section>
   <main>
     <h1>Sleepytime</h1>
   </main>
