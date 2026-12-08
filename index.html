@@ -63,8 +63,9 @@
       overflow: hidden;
     }
 
-    .cloud { position:absolute; left:-24rem; width:calc(16rem * var(--k,1)); overflow:visible;
-      filter: drop-shadow(0 10px 16px rgba(40,60,120,.22)); animation: drift linear infinite; }
+    .cloud { position:absolute; left:-24rem; width:calc(15rem * var(--k,1)); overflow:visible;
+      filter: drop-shadow(0 8px 0 rgba(160,180,225,.45)) drop-shadow(0 14px 20px rgba(40,60,120,.18));
+      animation: drift linear infinite; }
     @keyframes drift {
       from { transform: translateX(0) scale(var(--s, 1)); }
       to   { transform: translateX(calc(100vw + 40rem)) scale(var(--s, 1)); }
@@ -157,18 +158,18 @@
     <span style="top:82%;left:8%;animation-delay:1.4s"></span>
     <span style="top:88%;left:66%;animation-delay:.3s"></span>
   </div>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe7fb"/></linearGradient><symbol id="k1" viewBox="0 0 200 130" overflow="visible"><g fill="url(#cg)"><circle cx="50" cy="70" r="30"/><circle cx="85" cy="50" r="38"/><circle cx="125" cy="55" r="34"/><circle cx="155" cy="72" r="26"/><circle cx="70" cy="90" r="26"/><circle cx="110" cy="92" r="28"/><circle cx="145" cy="90" r="22"/><circle cx="32" cy="82" r="20"/></g></symbol><symbol id="k2" viewBox="0 0 260 100" overflow="visible"><g fill="url(#cg)"><circle cx="40" cy="52" r="22"/><circle cx="75" cy="40" r="28"/><circle cx="115" cy="34" r="30"/><circle cx="155" cy="40" r="28"/><circle cx="195" cy="47" r="24"/><circle cx="228" cy="57" r="18"/><circle cx="60" cy="65" r="20"/><circle cx="100" cy="66" r="24"/><circle cx="140" cy="66" r="24"/><circle cx="180" cy="65" r="22"/><circle cx="214" cy="64" r="16"/><circle cx="24" cy="62" r="14"/></g></symbol><symbol id="k3" viewBox="0 0 180 150" overflow="visible"><g fill="url(#cg)"><circle cx="90" cy="62" r="42"/><circle cx="55" cy="86" r="32"/><circle cx="125" cy="86" r="34"/><circle cx="90" cy="106" r="34"/><circle cx="40" cy="108" r="24"/><circle cx="142" cy="110" r="24"/><circle cx="68" cy="42" r="24"/><circle cx="114" cy="42" r="26"/></g></symbol></defs></svg>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe7fb"/></linearGradient><symbol id="p1" viewBox="0 0 240 140" overflow="visible"><path fill="url(#cg)" d="M45 100 A30 30 0 0 1 42 40 A42 42 0 0 1 120 28 A34 34 0 0 1 168 58 A24 24 0 0 1 150 102 A28 28 0 0 1 100 106 A28 28 0 0 1 45 100 Z"/></symbol><symbol id="p2" viewBox="0 0 240 140" overflow="visible"><path fill="url(#cg)" d="M30 80 A22 22 0 0 1 40 42 A30 30 0 0 1 95 30 A36 36 0 0 1 165 36 A26 26 0 0 1 215 60 A20 20 0 0 1 200 92 A30 30 0 0 1 145 96 A30 30 0 0 1 85 96 A28 28 0 0 1 30 80 Z"/></symbol><symbol id="p3" viewBox="0 0 240 140" overflow="visible"><path fill="url(#cg)" d="M40 110 A26 26 0 0 1 36 62 A34 34 0 0 1 80 26 A38 38 0 0 1 140 44 A26 26 0 0 1 150 96 A30 30 0 0 1 95 122 A30 30 0 0 1 40 110 Z"/></symbol></defs></svg>
   <div class="clouds" aria-hidden="true">
-    <svg class="cloud" viewBox="0 0 200 130" style="top:3%;--k:1.0;animation-duration:90s;animation-delay:-10s"><use href="#k1"/></svg>
-    <svg class="cloud" viewBox="0 0 260 100" style="top:14%;--k:0.75;animation-duration:75s;animation-delay:-50s"><use href="#k2"/></svg>
-    <svg class="cloud" viewBox="0 0 180 150" style="top:26%;--k:1.1;animation-duration:110s;animation-delay:-80s"><use href="#k3"/></svg>
-    <svg class="cloud" viewBox="0 0 200 130" style="top:38%;--k:0.65;animation-duration:65s;animation-delay:-20s"><use href="#k1"/></svg>
-    <svg class="cloud" viewBox="0 0 260 100" style="top:50%;--k:0.95;animation-duration:95s;animation-delay:-60s"><use href="#k2"/></svg>
-    <svg class="cloud" viewBox="0 0 180 150" style="top:61%;--k:0.8;animation-duration:80s;animation-delay:-35s"><use href="#k3"/></svg>
-    <svg class="cloud" viewBox="0 0 200 130" style="top:72%;--k:1.05;animation-duration:105s;animation-delay:-5s"><use href="#k1"/></svg>
-    <svg class="cloud" viewBox="0 0 260 100" style="top:80%;--k:0.7;animation-duration:70s;animation-delay:-45s"><use href="#k2"/></svg>
-    <svg class="cloud" viewBox="0 0 180 150" style="top:8%;--k:0.6;animation-duration:60s;animation-delay:-25s"><use href="#k3"/></svg>
-    <svg class="cloud" viewBox="0 0 200 130" style="top:44%;--k:0.85;animation-duration:100s;animation-delay:-95s"><use href="#k1"/></svg>
+    <svg class="cloud" viewBox="0 0 240 140" style="top:3%;--k:1.0;animation-duration:90s;animation-delay:-10s"><use href="#p1"/></svg>
+    <svg class="cloud" viewBox="0 0 240 140" style="top:14%;--k:0.75;animation-duration:75s;animation-delay:-50s"><use href="#p2"/></svg>
+    <svg class="cloud" viewBox="0 0 240 140" style="top:26%;--k:1.1;animation-duration:110s;animation-delay:-80s"><use href="#p3"/></svg>
+    <svg class="cloud" viewBox="0 0 240 140" style="top:38%;--k:0.65;animation-duration:65s;animation-delay:-20s"><use href="#p1"/></svg>
+    <svg class="cloud" viewBox="0 0 240 140" style="top:50%;--k:0.95;animation-duration:95s;animation-delay:-60s"><use href="#p2"/></svg>
+    <svg class="cloud" viewBox="0 0 240 140" style="top:61%;--k:0.8;animation-duration:80s;animation-delay:-35s"><use href="#p3"/></svg>
+    <svg class="cloud" viewBox="0 0 240 140" style="top:72%;--k:1.05;animation-duration:105s;animation-delay:-5s"><use href="#p1"/></svg>
+    <svg class="cloud" viewBox="0 0 240 140" style="top:80%;--k:0.7;animation-duration:70s;animation-delay:-45s"><use href="#p2"/></svg>
+    <svg class="cloud" viewBox="0 0 240 140" style="top:8%;--k:0.6;animation-duration:60s;animation-delay:-25s"><use href="#p3"/></svg>
+    <svg class="cloud" viewBox="0 0 240 140" style="top:44%;--k:0.85;animation-duration:100s;animation-delay:-95s"><use href="#p1"/></svg>
   </div>
 
   <section class="problem" aria-label="Project overview">
