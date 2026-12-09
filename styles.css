@@ -64,6 +64,26 @@ body {
   to   { transform: translateX(calc(100vw + 40rem)); }
 }
 
+/* hanging string lights */
+.string-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.string-lights svg { display: block; }
+.string-lights .bulb {
+  filter: drop-shadow(0 0 5px rgba(255, 205, 110, 0.95)) drop-shadow(0 0 12px rgba(255, 190, 90, 0.6));
+  animation: bulb-glow 3s ease-in-out infinite;
+}
+@keyframes bulb-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
 .site-nav, .problem, main, footer { position: relative; z-index: 1; }
 
 /* ---------- nav ---------- */
@@ -72,7 +92,7 @@ body {
   justify-content: center;
   gap: 0.5rem;
   flex-wrap: wrap;
-  padding: 1.25rem 1rem 0;
+  padding: 2.25rem 1rem 0;
 }
 .site-nav a {
   padding: 0.6rem 1.3rem;
@@ -310,6 +330,8 @@ footer {
 .fun .celebrate { font-size: 1.1rem; }
 
 @media (max-width: 480px) {
+  .site-nav { gap: 0.4rem; }
+  .site-nav a { padding: 0.5rem 0.9rem; font-size: 1rem; }
   .card { padding: 1rem; }
   main.tool { padding-left: 0.75rem; padding-right: 0.75rem; }
   .cal-grid { gap: 0.25rem; }
@@ -321,4 +343,5 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .stars span { animation: none; opacity: 0.7; }
   .cloud { animation-play-state: paused; }
+  .string-lights .bulb { animation: none; }
 }

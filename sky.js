@@ -33,4 +33,41 @@
     '</div>';
 
   document.body.insertAdjacentHTML('afterbegin', html);
+
+  // ---- hanging string lights across the top of the page ----
+  const lights = document.createElement('div');
+  lights.className = 'string-lights';
+  lights.setAttribute('aria-hidden', 'true');
+  document.body.prepend(lights);
+
+  function drawLights() {
+    const W = document.documentElement.clientWidth;
+    const swags = Math.max(2, Math.round(W / 280)); // one dip of wire every ~280px
+    const sw = W / swags, top = 4, sag = 30;
+    let wire = '', bulbs = '', n = 0;
+    for (let i = 0; i < swags; i++) {
+      const x0 = i * sw, x1 = x0 + sw, cx = x0 + sw / 2, cy = top + sag * 2;
+      wire += `M${x0} ${top} Q${cx} ${cy} ${x1} ${top} `;
+      [0.17, 0.39, 0.61, 0.83].forEach(t => {
+        const x = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * cx + t * t * x1;
+        const y = (1 - t) ** 2 * top + 2 * (1 - t) * t * cy + t * t * top;
+        const tilt = (t - 0.5) * -24; // bulbs lean with the wire
+        bulbs += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${tilt.toFixed(1)})">` +
+          `<rect x="-3" y="-1" width="6" height="6" rx="1.5" fill="#2f3658"/>` +
+          `<path class="bulb" style="animation-delay:${((n * 0.37) % 3).toFixed(2)}s" ` +
+          `d="M0 4 C6 4 7.5 11 6 15 C4.5 19 1.5 21 0 21 C-1.5 21 -4.5 19 -6 15 C-7.5 11 -6 4 0 4Z" ` +
+          `fill="${n % 3 === 1 ? '#fff1c9' : '#ffd27a'}"/></g>`;
+        n++;
+      });
+    }
+    lights.innerHTML = `<svg width="${W}" height="${top + sag + 40}" viewBox="0 0 ${W} ${top + sag + 40}">` +
+      `<path d="${wire}" fill="none" stroke="#2f3658" stroke-width="1.6" stroke-linecap="round"/>${bulbs}</svg>`;
+  }
+
+  drawLights();
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(drawLights, 150);
+  });
 })();
