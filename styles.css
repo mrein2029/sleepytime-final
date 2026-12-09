@@ -120,7 +120,12 @@ body {
   display: grid;
   gap: 1rem;
 }
-.problem p { margin: 0; font-size: 1.1rem; line-height: 1.6; }
+.problem p {
+  margin: 0;
+  font-family: Calibri, "Carlito", system-ui, sans-serif;
+  font-size: 1.25rem;
+  line-height: 1.55;
+}
 
 main {
   flex: 1;
