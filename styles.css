@@ -75,11 +75,14 @@ body {
   padding: 1.25rem 1rem 0;
 }
 .site-nav a {
-  padding: 0.55rem 1.1rem;
+  padding: 0.6rem 1.3rem;
+  font-family: "Sniglet", "Fredoka", system-ui, sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
   border-radius: 999px;
   color: var(--ink);
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 800;
   background: rgba(255, 255, 255, 0.55);
   border: 1px solid var(--card-border);
   backdrop-filter: blur(6px);
@@ -293,7 +296,6 @@ footer {
   font: 600 0.95rem "Fredoka", sans-serif;
   letter-spacing: 0.06em;
 }
-.fun .site-nav a { font-weight: 600; font-size: 1.05rem; }
 .fun .cal-head h2 { font: 400 1.6rem "Pacifico", cursive; }
 .fun .stats strong { font: 600 2rem "Fredoka", sans-serif; }
 .fun .checklist label { font-size: 1.15rem; }
