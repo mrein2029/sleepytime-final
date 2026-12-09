@@ -278,6 +278,30 @@ footer {
   overflow-wrap: anywhere;
 }
 
+/* ---------- playful fonts (checklist + calendar) ---------- */
+.fun, .fun button, .fun input, .fun textarea {
+  font-family: "Fredoka", system-ui, sans-serif;
+}
+.fun main.tool h1 {
+  font: 400 clamp(2.4rem, 7vw, 3.75rem) "Pacifico", cursive;
+  letter-spacing: 0;
+  line-height: 1.35;
+  margin-bottom: 0.4rem;
+}
+.fun .intro { font-size: 1.15rem; font-weight: 500; }
+.fun .label {
+  font: 600 0.95rem "Fredoka", sans-serif;
+  letter-spacing: 0.06em;
+}
+.fun .site-nav a { font-weight: 600; font-size: 1.05rem; }
+.fun .cal-head h2 { font: 400 1.6rem "Pacifico", cursive; }
+.fun .stats strong { font: 600 2rem "Fredoka", sans-serif; }
+.fun .checklist label { font-size: 1.15rem; }
+.fun .btn { font-weight: 600; font-size: 1.05rem; letter-spacing: 0.01em; }
+.fun .day .num { font-size: 1.1rem; font-weight: 600; }
+.fun .dow { font-weight: 600; font-size: 0.85rem; }
+.fun .celebrate { font-size: 1.1rem; }
+
 @media (max-width: 480px) {
   .card { padding: 1rem; }
   main.tool { padding-left: 0.75rem; padding-right: 0.75rem; }
