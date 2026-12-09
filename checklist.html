@@ -51,6 +51,7 @@
   <footer>Maya Reinemann</footer>
   <script src="sky.js"></script>
   <script src="canvas.js"></script>
+  <script src="confetti.js"></script>
   <script>
     const DEFAULTS = [
       'Finish studying by 10 PM',
@@ -90,7 +91,11 @@
         const box = document.createElement('input');
         box.type = 'checkbox';
         box.checked = isDone;
-        box.addEventListener('change', () => { li.className = box.checked ? 'done' : ''; toggle(text, box.checked); });
+        box.addEventListener('change', () => {
+          li.className = box.checked ? 'done' : '';
+          if (box.checked) { popItem(li); smallBurst(box); }
+          toggle(text, box.checked);
+        });
         const span = document.createElement('span');
         span.textContent = text;
         label.append(box, span);
@@ -120,13 +125,59 @@
       const key = todayKey();
       log[key] = { ...(log[key] || {}), routine: allDone };
       save(LOG_KEY, log);
+      return allDone;
     }
 
     function toggle(text, on) {
       checks.done = checks.done.filter(t => t !== text);
       if (on) checks.done.push(text);
       save(CHECKS_KEY, checks);
-      updateProgress();
+      const allDone = updateProgress();
+      if (on && allDone) finale();
+    }
+
+    // ---- confetti ----
+    const COLORS = ['#ffd27a', '#fff1c9', '#ffffff', '#b7a6f0', '#7fa8f5', '#f6a5c0'];
+    const fire = opts => window.confetti && confetti({ colors: COLORS, disableForReducedMotion: true, zIndex: 50, ...opts });
+
+    // little puff from the box you just checked
+    function smallBurst(el) {
+      const r = el.getBoundingClientRect();
+      fire({
+        particleCount: 28,
+        spread: 70,
+        startVelocity: 22,
+        scalar: 0.8,
+        ticks: 110,
+        gravity: 0.9,
+        shapes: ['star', 'circle'],
+        origin: { x: (r.left + r.width / 2) / innerWidth, y: (r.top + r.height / 2) / innerHeight }
+      });
+    }
+
+    function popItem(li) {
+      li.classList.remove('pop');
+      void li.offsetWidth; // restart the animation
+      li.classList.add('pop');
+    }
+
+    // the big confetti bomb when everything is checked
+    function finale() {
+      setTimeout(() => {
+        fire({ particleCount: 180, spread: 110, startVelocity: 48, scalar: 1.1, ticks: 260, origin: { x: 0.5, y: 0.45 } });
+        fire({ particleCount: 60, spread: 360, startVelocity: 30, scalar: 1.4, ticks: 240, shapes: ['star'], origin: { x: 0.5, y: 0.4 } });
+        const end = Date.now() + 2600;
+        (function sides() {
+          fire({ particleCount: 6, angle: 60, spread: 60, startVelocity: 60, origin: { x: 0, y: 0.75 } });
+          fire({ particleCount: 6, angle: 120, spread: 60, startVelocity: 60, origin: { x: 1, y: 0.75 } });
+          if (Date.now() < end) requestAnimationFrame(sides);
+        })();
+      }, 180);
+      for (const el of [document.querySelector('main.tool h1'), document.getElementById('celebrate')]) {
+        el.classList.remove('party');
+        void el.offsetWidth;
+        el.classList.add('party');
+      }
     }
 
     function removeItem(i) {

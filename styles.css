@@ -329,6 +329,26 @@ footer {
 .fun .dow { font-weight: 600; font-size: 0.85rem; }
 .fun .celebrate { font-size: 1.1rem; }
 
+/* checklist celebrations */
+.checklist li.pop { animation: pop 0.35s ease-out; }
+@keyframes pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.04); background: #fff6d8; }
+  100% { transform: scale(1); }
+}
+main.tool h1.party { animation: party-bounce 0.9s ease-out; }
+@keyframes party-bounce {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  20% { transform: translateY(-14px) rotate(-3deg); }
+  40% { transform: translateY(0) rotate(2deg); }
+  60% { transform: translateY(-6px) rotate(-1deg); }
+}
+.celebrate.party { animation: party-pop 0.6s cubic-bezier(.3, 1.6, .5, 1); display: inline-block; }
+@keyframes party-pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
 @media (max-width: 480px) {
   .site-nav { gap: 0.4rem; }
   .site-nav a { padding: 0.5rem 0.9rem; font-size: 1rem; }
@@ -344,4 +364,5 @@ footer {
   .stars span { animation: none; opacity: 0.7; }
   .cloud { animation-play-state: paused; }
   .string-lights .bulb { animation: none; }
+  .checklist li.pop, main.tool h1.party, .celebrate.party { animation: none; }
 }
