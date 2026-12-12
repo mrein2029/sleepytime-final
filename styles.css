@@ -299,6 +299,48 @@ a.due-title:hover { color: var(--accent); }
 .saved-msg { color: var(--good); font-weight: 600; min-height: 1.4em; margin: 0; }
 .saved-msg.error { color: #a8323d; }
 
+/* ---------- home: hero + tonight dashboard ---------- */
+main.home {
+  display: block;
+  place-items: normal;
+  width: 100%;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+  font-family: "Fredoka", system-ui, sans-serif;
+}
+.hero { text-align: center; margin-bottom: 1.75rem; }
+main.home h1 { font-size: clamp(2.5rem, 7vw, 3.75rem); }
+.tagline { margin: 0.4rem 0 0; font-size: 1.15rem; font-weight: 500; color: var(--ink-soft); }
+.zzz-inline { white-space: nowrap; font: italic 1rem Georgia, serif; letter-spacing: 0.25em; margin-left: 0.35rem; opacity: 0.8; }
+.tonight-title { margin: 0 0 0.75rem; font: 400 1.9rem "Pacifico", cursive; text-align: left; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.tile:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(90, 100, 170, 0.22); }
+.tile:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.tile .label { font-family: "Fredoka", sans-serif; font-weight: 600; letter-spacing: 0.06em; margin: 0; }
+.tile .big { font-size: 1.9rem; font-weight: 700; line-height: 1.15; }
+.tile .big.due-name { font-size: 1.25rem; overflow-wrap: anywhere; }
+.tile .sub { color: var(--ink-soft); font-size: 0.95rem; }
+.tile .go { margin-top: auto; padding-top: 0.5rem; font-weight: 600; color: var(--accent); }
+.mini-bar { height: 8px; border-radius: 999px; background: rgba(38, 48, 90, .12); overflow: hidden; }
+.mini-bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: inherit; }
+.tip { display: flex; gap: 1rem; align-items: flex-start; margin-top: 1rem; }
+.tip-icon { font-size: 1.75rem; line-height: 1; }
+.tip .label { margin-bottom: 0.25rem; font-family: "Fredoka", sans-serif; font-weight: 600; letter-spacing: 0.06em; }
+.tip p { margin: 0; font-size: 1.05rem; line-height: 1.5; }
+
+@media (max-width: 640px) {
+  .tiles { grid-template-columns: 1fr; }
+}
+
 footer {
   padding: 1.5rem 1rem;
   border-top: 1px solid rgba(255, 255, 255, 0.7);
