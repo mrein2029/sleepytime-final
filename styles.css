@@ -313,7 +313,7 @@ main.home {
 main.home h1 { font-size: clamp(2.5rem, 7vw, 3.75rem); }
 .tagline { margin: 0.4rem 0 0; font-size: 1.15rem; font-weight: 500; color: var(--ink-soft); }
 .zzz-inline { white-space: nowrap; font: italic 1rem Georgia, serif; letter-spacing: 0.25em; margin-left: 0.35rem; opacity: 0.8; }
-.tonight-title { margin: 0 0 0.75rem; font: 400 1.9rem "Pacifico", cursive; text-align: left; }
+.tonight-title { margin: 0 0 0.75rem; font: 800 1.8rem "Sniglet", "Fredoka", sans-serif; text-align: left; }
 .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 .tile {
   display: flex;
@@ -353,9 +353,9 @@ footer {
   font-family: "Fredoka", system-ui, sans-serif;
 }
 .fun main.tool h1 {
-  font: 400 clamp(2.4rem, 7vw, 3.75rem) "Pacifico", cursive;
-  letter-spacing: 0;
-  line-height: 1.35;
+  font: 800 clamp(2.2rem, 6.5vw, 3.4rem) "Sniglet", "Fredoka", sans-serif;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
   margin-bottom: 0.4rem;
 }
 .fun .intro { font-size: 1.15rem; font-weight: 500; }
@@ -363,7 +363,7 @@ footer {
   font: 600 0.95rem "Fredoka", sans-serif;
   letter-spacing: 0.06em;
 }
-.fun .cal-head h2 { font: 400 1.6rem "Pacifico", cursive; }
+.fun .cal-head h2 { font: 800 1.5rem "Sniglet", "Fredoka", sans-serif; }
 .fun .stats strong { font: 600 2rem "Fredoka", sans-serif; }
 .fun .checklist label { font-size: 1.15rem; }
 .fun .btn { font-weight: 600; font-size: 1.05rem; letter-spacing: 0.01em; }
