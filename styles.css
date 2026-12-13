@@ -564,3 +564,6 @@ body.deck .deck-card:focus-visible { outline-color: #263a66; }
 .back-home:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 body.home-page .back-home { background: #fff7f3; color: #263a66; }
 body.home-page .back-home:hover { background: #fff; }
+
+/* ---------- presentation: Poppins for the answers ---------- */
+body.deck .deck-problem.intro p { font-family: "Poppins", Calibri, "Carlito", system-ui, sans-serif; font-size: 1.1rem; line-height: 1.6; }
