@@ -426,3 +426,29 @@ main.tool h1.party { animation: party-bounce 0.9s ease-out; }
   .string-lights .bulb { animation: none; }
   .checklist li.pop, main.tool h1.party, .celebrate.party { animation: none; }
 }
+
+/* ---------- presentation deck ---------- */
+.deck-main { display: block; place-items: normal; width: 100%; max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 2rem; }
+.deck-head { text-align: center; margin-bottom: 1.75rem; }
+.deck-head h1 {
+  font: 800 clamp(2.4rem, 7vw, 3.6rem) "Sniglet", "Fredoka", sans-serif;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  text-shadow: 0 0 18px rgba(255, 255, 255, .9), 0 0 4px rgba(255, 255, 255, .9);
+}
+.deck-sub { margin: 0.35rem 0 0; font: 600 1.15rem "Fredoka", sans-serif; color: var(--ink); letter-spacing: 0.04em; text-shadow: 0 0 10px rgba(255, 255, 255, .9); }
+.deck-problem { display: grid; gap: 1rem; }
+.deck-problem p, .deck-problem li { margin: 0; font-family: Calibri, "Carlito", system-ui, sans-serif; font-size: 1.2rem; line-height: 1.5; }
+.deck-problem ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.5rem; }
+.deck-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.75rem; }
+.deck-card { display: grid; align-content: start; gap: 0.35rem; color: var(--ink); text-decoration: none; transition: transform .15s, box-shadow .15s; }
+.deck-card:hover, .deck-card:focus-visible { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(40, 50, 120, 0.25); }
+.deck-card:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.deck-num { font: 600 0.8rem "Fredoka", sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.deck-title { font: 800 1.6rem "Sniglet", "Fredoka", sans-serif; }
+.deck-desc { font: 400 1.05rem "Fredoka", sans-serif; line-height: 1.45; color: var(--ink-soft); }
+.deck-back { margin: 1.75rem 0 0; text-align: center; }
+.deck-card.back { display: inline-block; }
+.deck-card.back .deck-title { font-size: 1.15rem; }
+@media (max-width: 640px) { .deck-cards { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .deck-card { transition: none; } .deck-card:hover { transform: none; } }
