@@ -476,3 +476,22 @@ body.deck .deck-card.back .deck-title { font-size: 1.15rem; }
 body.deck .deck-desc { color: #333; }
 body.deck .deck-problem p, body.deck .deck-problem li { color: #111; }
 body.deck footer { color: #333; border-top-color: rgba(0, 0, 0, .12); }
+
+/* ---------- presentation: wide, open layout ---------- */
+body.deck .deck-main { max-width: 72rem; padding: 3.5rem 2rem 2.5rem; }
+body.deck .deck-problem.intro { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: 2.5rem; }
+body.deck .deck-problem.intro .card {
+  padding: 0 0 0 1.1rem;
+  background: none;
+  border: 0;
+  border-left: 3px solid #000;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+body.deck .deck-problem.intro .label { font-size: 0.95rem; color: #000; font-weight: 700; margin-bottom: 0.6rem; }
+body.deck .deck-cards { margin-top: 3rem; gap: 1.5rem; }
+@media (max-width: 800px) {
+  body.deck .deck-problem.intro { grid-template-columns: 1fr; gap: 1.5rem; }
+}
