@@ -454,8 +454,8 @@ main.tool h1.party { animation: party-bounce 0.9s ease-out; }
 @media (prefers-reduced-motion: reduce) { .deck-card { transition: none; } .deck-card:hover { transform: none; } }
 
 /* ---------- presentation: light pink theme ---------- */
-html:has(body.deck) { background: #f9d9e3; }
-body.deck { background: #f9d9e3; }
+html:has(body.deck) { background: #f2bfd0; }
+body.deck { background: #f2bfd0; }
 body.deck .deck-head h1 {
   font: 400 clamp(2.8rem, 8vw, 4.5rem) "Anton", Impact, sans-serif;
   letter-spacing: 0.02em;
