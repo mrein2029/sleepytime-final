@@ -537,3 +537,13 @@ body.deck .deck-sub { font-size: clamp(0.75rem, 2.2vw, 1.35rem); white-space: no
 body.deck .card { background: #e898b6; border-color: rgba(120, 20, 60, .12); box-shadow: 0 8px 22px rgba(150, 40, 85, .2); }
 body.deck .card .label, body.deck .deck-num { color: #7a1140; }
 body.deck .deck-desc { color: #1a1a1a; }
+
+/* ---------- presentation: blush + navy palette ---------- */
+body.deck .card { background: #fff7f3; border-color: rgba(163, 36, 90, .12); box-shadow: 0 10px 26px rgba(120, 40, 80, .12); }
+body.deck .card .label { color: #a3245a; }
+body.deck .deck-card { background: #263a66; border-color: #263a66; box-shadow: 0 12px 28px rgba(30, 45, 90, .28); }
+body.deck .deck-card .deck-num { color: #9fc6f0; }
+body.deck .deck-card .deck-title { color: #fff7f3; }
+body.deck .deck-card .deck-desc { color: #dfe5f2; }
+body.deck .deck-card:hover, body.deck .deck-card:focus-visible { background: #2f4778; box-shadow: 0 16px 32px rgba(30, 45, 90, .35); }
+body.deck .deck-card:focus-visible { outline-color: #263a66; }
