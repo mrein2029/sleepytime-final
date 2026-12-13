@@ -548,22 +548,19 @@ body.deck .deck-card .deck-desc { color: #dfe5f2; }
 body.deck .deck-card:hover, body.deck .deck-card:focus-visible { background: #2f4778; box-shadow: 0 16px 32px rgba(30, 45, 90, .35); }
 body.deck .deck-card:focus-visible { outline-color: #263a66; }
 
-/* ---------- back to the presentation ---------- */
+/* ---------- back to home (the presentation) ---------- */
+.back-home-wrap { position: relative; z-index: 2; margin: 0 0 2rem; text-align: center; }
 .back-home {
-  position: absolute;
-  top: 2.4rem;
-  left: 1.25rem;
-  z-index: 2;
-  padding: 0.45rem 0.95rem;
+  display: inline-block;
+  padding: 0.6rem 1.3rem;
   border-radius: 999px;
   background: #263a66;
   color: #fff7f3;
-  font: 600 0.95rem "Fredoka", system-ui, sans-serif;
+  font: 600 1.05rem "Fredoka", system-ui, sans-serif;
   text-decoration: none;
   box-shadow: 0 6px 16px rgba(20, 30, 70, .3);
 }
 .back-home:hover { background: #2f4778; }
 .back-home:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-@media (max-width: 900px) {
-  .back-home { position: relative; top: auto; left: auto; display: table; margin: 2.1rem auto -1.4rem; font-size: 0.85rem; }
-}
+body.home-page .back-home { background: #fff7f3; color: #263a66; }
+body.home-page .back-home:hover { background: #fff; }
