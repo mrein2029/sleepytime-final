@@ -513,3 +513,17 @@ body.deck .deck-head h1 {
   line-height: 1.05;
 }
 body.deck .deck-sub { margin-top: 0.9rem; font-size: 1.35rem; color: #3f86cf; letter-spacing: 0.03em; }
+
+/* ---------- presentation: full-width header rule, course line beside the name ---------- */
+body.deck .deck-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 2rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 6px solid #000;
+}
+body.deck .deck-head h1 { display: block; padding-bottom: 0; border-bottom: 0; }
+body.deck .deck-sub { margin: 0; }
+body.deck .deck-problem.intro .label { color: #a3245a; }
