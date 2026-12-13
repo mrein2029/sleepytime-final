@@ -527,3 +527,8 @@ body.deck .deck-head {
 body.deck .deck-head h1 { display: block; padding-bottom: 0; border-bottom: 0; }
 body.deck .deck-sub { margin: 0; }
 body.deck .deck-problem.intro .label { color: #a3245a; }
+
+/* ---------- presentation: thinner rule, keep name and course on one line ---------- */
+body.deck .deck-head { flex-wrap: nowrap; border-bottom-width: 2px; column-gap: clamp(0.75rem, 3vw, 2rem); }
+body.deck .deck-head h1 { font-size: clamp(1.5rem, 6.5vw, 4.5rem); white-space: nowrap; }
+body.deck .deck-sub { font-size: clamp(0.75rem, 2.2vw, 1.35rem); white-space: nowrap; text-align: right; }
