@@ -532,3 +532,8 @@ body.deck .deck-problem.intro .label { color: #a3245a; }
 body.deck .deck-head { flex-wrap: nowrap; border-bottom-width: 2px; column-gap: clamp(0.75rem, 3vw, 2rem); }
 body.deck .deck-head h1 { font-size: clamp(1.5rem, 6.5vw, 4.5rem); white-space: nowrap; }
 body.deck .deck-sub { font-size: clamp(0.75rem, 2.2vw, 1.35rem); white-space: nowrap; text-align: right; }
+
+/* ---------- presentation: darker pink cards ---------- */
+body.deck .card { background: #e898b6; border-color: rgba(120, 20, 60, .12); box-shadow: 0 8px 22px rgba(150, 40, 85, .2); }
+body.deck .card .label, body.deck .deck-num { color: #7a1140; }
+body.deck .deck-desc { color: #1a1a1a; }
