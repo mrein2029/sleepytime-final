@@ -56,25 +56,25 @@
   }
 
   // ---------- the three sounds ----------
-  function playRain() {
+  function playRain(out) {
     const src = loopNoise('white');
     const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 400;
     const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 5000;
     const g = ctx.createGain(); g.gain.value = 0.35;
-    src.connect(hp).connect(lp).connect(g).connect(master);
+    src.connect(hp).connect(lp).connect(g).connect(out);
 
     const low = loopNoise('brown');
     const lg = ctx.createGain(); lg.gain.value = 0.5;
-    low.connect(lg).connect(master);
+    low.connect(lg).connect(out);
 
     return () => { src.stop(); low.stop(); };
   }
 
-  function playWaves() {
+  function playWaves(out) {
     const src = loopNoise('brown');
     const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 600;
     const g = ctx.createGain(); g.gain.value = 0.25;
-    src.connect(lp).connect(g).connect(master);
+    src.connect(lp).connect(g).connect(out);
 
     // slow swell, like waves rolling in about every 9 seconds
     const lfo = ctx.createOscillator(); lfo.frequency.value = 0.11;
@@ -88,7 +88,7 @@
     return () => { src.stop(); lfo.stop(); lfo2.stop(); };
   }
 
-  function playLullaby() {
+  function playLullaby(out) {
     // A slow music-box lullaby: an original 16-bar tune in 3/4 time,
     // with soft low notes underneath and a roomy echo.
     const verb = reverb(3.5);
@@ -96,8 +96,8 @@
     const dry = ctx.createGain(); dry.gain.value = 0.6;
     const warm = ctx.createBiquadFilter(); warm.type = 'lowpass'; warm.frequency.value = 3200;
     warm.connect(dry); warm.connect(verb);
-    verb.connect(wet).connect(master);
-    dry.connect(master);
+    verb.connect(wet).connect(out);
+    dry.connect(out);
 
     const N = { G3: 196, C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F3: 174.61, A3: 220, E3: 164.81 };
     // [note, beats]; 3 beats per bar
@@ -170,9 +170,14 @@
     current = id;
     setTimeout(() => {
       if (current !== id) return;
-      stopFns.push(PLAYERS[id]());
+      // each sound gets its own output; disconnecting it silences
+      // anything that sound already scheduled (like queued lullaby notes)
+      const out = ctx.createGain();
+      out.connect(master);
+      const stopSound = PLAYERS[id](out);
+      stopFns.push(() => { stopSound(); out.disconnect(); });
       fadeTo(volume, 2);
-    }, current ? 450 : 0);
+    }, 450);
     render();
   }
 

@@ -33,25 +33,30 @@ async function canvasFeed(raw) {
   // Older Canvas links start with webcal://; treat them as https.
   if (feed.protocol === 'webcal:') feed = new URL('https:' + feed.href.slice('webcal:'.length));
 
+  // Canvas feed links look like https://<school>/feeds/calendars/user_….ics.
+  // Some schools use their own web address for Canvas, so the host can vary,
+  // but the path must be a Canvas calendar feed.
   const allowed =
     feed.protocol === 'https:' &&
-    (feed.hostname === 'instructure.com' || feed.hostname.endsWith('.instructure.com')) &&
     feed.pathname.startsWith('/feeds/calendars/') &&
     feed.pathname.endsWith('.ics');
 
   if (!allowed) {
-    return text('Only Canvas calendar feed links (ending in .ics on instructure.com) are supported.', 400);
+    return text('That isn\'t a Canvas Calendar Feed link. In Canvas, open Calendar, click "Calendar Feed" on the right side, and copy the link that ends in .ics.', 400);
   }
 
   let res;
   try {
-    res = await fetch(feed.href, { headers: { Accept: 'text/calendar' }, redirect: 'follow' });
+    res = await fetch(feed.href, { headers: { Accept: 'text/calendar', 'User-Agent': 'LightsOut-Calendar/1.0' }, redirect: 'follow' });
   } catch {
     return text('Couldn\'t reach Canvas. Try again in a minute.', 502);
   }
 
+  if (res.status === 401 || res.status === 403 || res.status === 404) {
+    return text('Canvas didn\'t accept that feed link. Copy it again from Calendar, then "Calendar Feed", and paste the whole link.', 502);
+  }
   if (!res.ok) {
-    return text(`Canvas answered with an error (${res.status}). Check that the feed link is correct.`, 502);
+    return text(`Canvas answered with an error (${res.status}). Try again in a minute.`, 502);
   }
 
   const body = await res.text();

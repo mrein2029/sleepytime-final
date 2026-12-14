@@ -274,6 +274,10 @@
       e.preventDefault();
       const url = document.getElementById('canvas-url').value.trim();
       if (!url) { status('Paste your Canvas Calendar Feed link first.'); return; }
+      if (!/\/feeds\/calendars\/.+\.ics/i.test(url)) {
+        status('⚠ That looks like a regular Canvas page, not the Calendar Feed link. In Canvas, open Calendar, click "Calendar Feed" on the right side, and copy the link that ends in .ics.');
+        return;
+      }
       doSync(url);
     });
     document.getElementById('canvas-sync').addEventListener('click', () => doSync(Canvas.load().url));
