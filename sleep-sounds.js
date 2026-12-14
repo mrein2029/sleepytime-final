@@ -117,10 +117,9 @@
       const [bass, ...upper] = chords[bar % chords.length];
       pianoNote(bass - 12, t, 0.09);
       pad(upper.slice(0, 3), t);
-      // a slow broken chord, then one soft melody note near the end of the bar
+      // a slow broken chord
       const order = [0, 2, 1, 3];
       order.forEach((k, i) => pianoNote(upper[k], t + 0.6 + i * 0.85 + Math.random() * 0.06, 0.06));
-      if (Math.random() < 0.7) pianoNote(upper[3] + 12 - (Math.random() < 0.5 ? 2 : 0), t + 4.1, 0.045);
       bar++;
       tid = setTimeout(play, barLen * 1000);
     }
