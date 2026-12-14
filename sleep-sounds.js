@@ -3,7 +3,7 @@
 // sleep timer that slowly fades the sound out.
 (function () {
   const SOUNDS = [
-    { id: 'forest', label: 'Rainforest', icon: '🌿' },
+    { id: 'piano', label: 'Sleep piano', icon: '🎹' },
     { id: 'waves', label: 'Ocean waves', icon: '🌊' },
     { id: 'lullaby', label: 'Lullaby', icon: '🎵' },
   ];
@@ -62,86 +62,71 @@
   }
 
   // ---------- the three sounds ----------
-  function playForest(out) {
-    // A calm rainforest at dusk: a soft, distant canopy of rain on leaves,
-    // crickets, and birds calling now and then from different directions.
-    const room = reverb(2.5);
-    const wet = ctx.createGain(); wet.gain.value = 1.0;
-    const dry = ctx.createGain(); dry.gain.value = 1.7;
-    const bus = ctx.createGain();
-    bus.connect(dry).connect(out);
-    bus.connect(room); room.connect(wet).connect(out);
+  function playPiano(out) {
+    // Slow, soft instrumental sleep music: gentle piano notes over a warm pad.
+    // No noise at all. An original 8-chord progression that loops.
+    const room = reverb(4);
+    const wet = ctx.createGain(); wet.gain.value = 0.7;
+    const dry = ctx.createGain(); dry.gain.value = 0.9;
+    const mellow = ctx.createBiquadFilter(); mellow.type = 'lowpass'; mellow.frequency.value = 2400;
+    mellow.connect(dry).connect(out);
+    mellow.connect(room); room.connect(wet).connect(out);
 
-    // distant canopy: very soft and muffled, no hiss
-    const canopy = loopNoise('pink');
-    const clp = ctx.createBiquadFilter(); clp.type = 'lowpass'; clp.frequency.value = 900;
-    const chp = ctx.createBiquadFilter(); chp.type = 'highpass'; chp.frequency.value = 200;
-    const cg = ctx.createGain(); cg.gain.value = 0.35;
-    canopy.connect(chp).connect(clp).connect(cg).connect(out);
-
-    function panned(node, amount) {
-      if (!ctx.createStereoPanner) { node.connect(bus); return; }
-      const pan = ctx.createStereoPanner(); pan.pan.value = amount;
-      node.connect(pan).connect(bus);
-    }
-
-    function note(t, f1, f2, len, level, pan, vib) {
-      const o = ctx.createOscillator(); o.type = 'sine';
-      o.frequency.setValueAtTime(f1, t);
-      o.frequency.exponentialRampToValueAtTime(f2, t + len);
-      if (vib) {
-        const v = ctx.createOscillator(); v.frequency.value = vib;
-        const vd = ctx.createGain(); vd.gain.value = f1 * 0.04;
-        v.connect(vd).connect(o.frequency); v.start(t); v.stop(t + len + 0.02);
-      }
-      const g = ctx.createGain();
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(level, t + Math.min(0.02, len / 3));
-      g.gain.exponentialRampToValueAtTime(0.0001, t + len);
-      o.connect(g); panned(g, pan);
-      o.start(t); o.stop(t + len + 0.02);
-    }
-
-    // three kinds of birds
-    const birds = [
-      // sweet two-note whistle: "tee-oo"
-      (t, pan, lv) => { note(t, 2600, 3200, 0.18, lv, pan); note(t + 0.24, 3000, 2100, 0.3, lv * 0.9, pan); },
-      // quick trill
-      (t, pan, lv) => { const n = 5 + Math.floor(Math.random() * 6), f = 3200 + Math.random() * 1200;
-        for (let i = 0; i < n; i++) note(t + i * 0.07, f, f * 1.15, 0.05, lv * 0.7, pan); },
-      // slow, rising warble
-      (t, pan, lv) => { const f = 1700 + Math.random() * 500;
-        note(t, f, f * 1.5, 0.55, lv * 0.8, pan, 22); note(t + 0.7, f * 1.1, f * 1.7, 0.45, lv * 0.6, pan, 22); },
+    const hz = m => 440 * Math.pow(2, (m - 69) / 12);   // note number to pitch
+    // chords as note numbers (bass, then upper notes), in a calm D major / B minor
+    const chords = [
+      [50, 62, 66, 69, 73], [47, 62, 66, 69, 71], [43, 59, 62, 66, 69], [45, 61, 64, 69, 71],
+      [50, 62, 66, 69, 76], [54, 61, 66, 69, 73], [43, 59, 62, 67, 71], [45, 61, 64, 67, 69],
     ];
+    const barLen = 5.2;   // seconds per chord, very slow
+    let alive = true, tid, bar = 0;
 
-    function cricket(t, pan) {
-      const f = 4300 + Math.random() * 400;
-      for (let i = 0; i < 3; i++) note(t + i * 0.045, f, f, 0.03, 0.012, pan);
+    function pianoNote(m, t, level) {
+      // soft piano-like tone: a pure note plus a little shimmer, gentle start, long fade
+      const f = hz(m);
+      [[1, 1], [2, 0.18], [3, 0.05]].forEach(([mult, amt]) => {
+        const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f * mult;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(level * amt, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 4.5 / mult);
+        o.connect(g).connect(mellow);
+        o.start(t); o.stop(t + 4.6);
+      });
     }
 
-    let alive = true, tids = [];
-    function birdLoop() {
+    function pad(notes, t) {
+      // warm background chord that swells in and out
+      notes.forEach(m => {
+        [-4, 4].forEach(cents => {
+          const o = ctx.createOscillator(); o.type = 'triangle';
+          o.frequency.value = hz(m - 12); o.detune.value = cents;
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.linearRampToValueAtTime(0.012, t + barLen * 0.45);
+          g.gain.linearRampToValueAtTime(0.0001, t + barLen + 1);
+          o.connect(g).connect(mellow);
+          o.start(t); o.stop(t + barLen + 1.1);
+        });
+      });
+    }
+
+    function play() {
       if (!alive) return;
       const t = ctx.currentTime + 0.05;
-      const kind = birds[Math.floor(Math.random() * birds.length)];
-      const pan = Math.random() * 1.6 - 0.8;
-      const level = 0.015 + Math.random() * 0.03;
-      kind(t, pan, level);
-      // sometimes the same bird answers itself
-      if (Math.random() < 0.4) kind(t + 1.2 + Math.random() * 0.6, pan, level * 0.8);
-      tids[0] = setTimeout(birdLoop, 2500 + Math.random() * 5000);
+      const [bass, ...upper] = chords[bar % chords.length];
+      pianoNote(bass - 12, t, 0.09);
+      pad(upper.slice(0, 3), t);
+      // a slow broken chord, then one soft melody note near the end of the bar
+      const order = [0, 2, 1, 3];
+      order.forEach((k, i) => pianoNote(upper[k], t + 0.6 + i * 0.85 + Math.random() * 0.06, 0.06));
+      if (Math.random() < 0.7) pianoNote(upper[3] + 12 - (Math.random() < 0.5 ? 2 : 0), t + 4.1, 0.045);
+      bar++;
+      tid = setTimeout(play, barLen * 1000);
     }
-    const crickets = [Math.random() * 1.4 - 0.7, Math.random() * 1.4 - 0.7];
-    function cricketLoop() {
-      if (!alive) return;
-      const t = ctx.currentTime + 0.05;
-      crickets.forEach((pan, i) => cricket(t + i * 0.37, pan));
-      tids[1] = setTimeout(cricketLoop, 850 + Math.random() * 200);
-    }
-    tids[0] = setTimeout(birdLoop, 800);
-    cricketLoop();
+    play();
 
-    return () => { alive = false; tids.forEach(clearTimeout); canopy.stop(); };
+    return () => { alive = false; clearTimeout(tid); };
   }
 
   function playWaves(out) {
@@ -217,7 +202,7 @@
     return () => { alive = false; clearTimeout(tid); };
   }
 
-  const PLAYERS = { forest: playForest, waves: playWaves, lullaby: playLullaby };
+  const PLAYERS = { piano: playPiano, waves: playWaves, lullaby: playLullaby };
 
   // ---------- controls ----------
   function fadeTo(value, seconds) {
