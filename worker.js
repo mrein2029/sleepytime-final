@@ -32,6 +32,7 @@ async function canvasFeed(raw) {
 
   // Older Canvas links start with webcal://; treat them as https.
   if (feed.protocol === 'webcal:') feed = new URL('https:' + feed.href.slice('webcal:'.length));
+  if (feed.protocol === 'http:') feed = new URL('https:' + feed.href.slice('http:'.length));
 
   // Canvas feed links look like https://<school>/feeds/calendars/user_….ics.
   // Some schools use their own web address for Canvas, so the host can vary,

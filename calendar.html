@@ -272,7 +272,10 @@
 
     document.getElementById('canvas-form').addEventListener('submit', e => {
       e.preventDefault();
-      const url = document.getElementById('canvas-url').value.trim();
+      const pasted = document.getElementById('canvas-url').value.trim();
+      // pull the feed link out even if extra text or spaces came along with it
+      const found = pasted.match(/(?:https?|webcal):\/\/\S+?\.ics/i);
+      const url = found ? found[0] : pasted;
       if (!url) { status('Paste your Canvas Calendar Feed link first.'); return; }
       if (!/\/feeds\/calendars\/.+\.ics/i.test(url)) {
         status('⚠ That looks like a regular Canvas page, not the Calendar Feed link. In Canvas, open Calendar, click "Calendar Feed" on the right side, and copy the link that ends in .ics.');
