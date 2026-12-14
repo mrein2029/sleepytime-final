@@ -567,3 +567,52 @@ body.home-page .back-home:hover { background: #fff; }
 
 /* ---------- presentation: Poppins for the answers ---------- */
 body.deck .deck-problem.intro p { font-family: "Poppins", Calibri, "Carlito", system-ui, sans-serif; font-size: 1.1rem; line-height: 1.6; }
+
+/* ---------- sleep sounds player ---------- */
+.sounds { position: fixed; right: 1rem; bottom: 1rem; z-index: 20; display: flex; flex-direction: column; align-items: flex-end; gap: 0.6rem; font-family: "Fredoka", system-ui, sans-serif; }
+.sounds-toggle {
+  padding: 0.65rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: #263a66;
+  color: #fff7f3;
+  font: 600 1rem "Fredoka", system-ui, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(20, 30, 70, .35);
+}
+.sounds-toggle:hover { background: #2f4778; }
+.sounds-toggle.on { box-shadow: 0 0 0 3px #ffd27a, 0 8px 20px rgba(20, 30, 70, .35); }
+.sounds-toggle:focus-visible, .sounds button:focus-visible, .sounds select:focus-visible, .sounds input:focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; }
+.sounds-panel {
+  order: -1;
+  width: min(18rem, calc(100vw - 2rem));
+  padding: 1rem 1.1rem;
+  border-radius: 18px;
+  background: #fff7f3;
+  color: #263a66;
+  box-shadow: 0 14px 34px rgba(20, 30, 70, .35);
+  display: grid;
+  gap: 0.7rem;
+}
+.sounds-panel[hidden] { display: none; }
+.sounds-title { margin: 0; font-weight: 700; font-size: 1.05rem; }
+.sounds-list { display: grid; gap: 0.4rem; }
+.sounds-list button {
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid rgba(38, 58, 102, .2);
+  border-radius: 12px;
+  background: #fff;
+  color: #263a66;
+  font: 500 1rem "Fredoka", system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.sounds-list button:hover { background: #eef1fb; }
+.sounds-list button[aria-pressed="true"] { background: #263a66; color: #fff7f3; border-color: #263a66; }
+.sounds-row { display: grid; gap: 0.25rem; font-size: 0.9rem; font-weight: 500; }
+.sounds-row input { width: 100%; accent-color: #263a66; }
+.sounds-row select { padding: 0.35rem 0.5rem; border: 1px solid rgba(38, 58, 102, .25); border-radius: 8px; font: inherit; background: #fff; color: #263a66; }
+.sounds-stop { padding: 0.5rem; border: 1px solid rgba(38, 58, 102, .3); border-radius: 10px; background: transparent; color: #263a66; font: 600 0.95rem "Fredoka", system-ui, sans-serif; cursor: pointer; }
+.sounds-stop:hover { background: #eef1fb; }
+.sounds-note { margin: 0; font-size: 0.85rem; color: #4a5680; }
