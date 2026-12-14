@@ -25,10 +25,16 @@
     const buf = ctx.createBuffer(2, len, ctx.sampleRate);
     for (let ch = 0; ch < 2; ch++) {
       const d = buf.getChannelData(ch);
-      let last = 0;
+      let last = 0, b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
       for (let i = 0; i < len; i++) {
         const white = Math.random() * 2 - 1;
         if (type === 'brown') { last = (last + 0.02 * white) / 1.02; d[i] = last * 3.5; }
+        else if (type === 'pink') {
+          b0 = 0.99886 * b0 + white * 0.0555179; b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520; b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522; b5 = -0.7616 * b5 - white * 0.0168980;
+          d[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.11; b6 = white * 0.115926;
+        }
         else d[i] = white * 0.5;
       }
     }
@@ -57,49 +63,66 @@
 
   // ---------- the three sounds ----------
   function playRain(out) {
-    // light, gentle rain: a soft hiss, a little low warmth,
-    // and scattered drops tapping now and then
-    const hiss = loopNoise('white');
-    const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1200;
-    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 7000;
-    const soft = ctx.createBiquadFilter(); soft.type = 'highshelf'; soft.frequency.value = 4000; soft.gain.value = -8;
-    const hg = ctx.createGain(); hg.gain.value = 0.12;
-    hiss.connect(hp).connect(lp).connect(soft).connect(hg).connect(out);
+    // cozy rain heard from inside: a soft, muffled patter on the window,
+    // lots of gentle drops, and a slow drip now and then
+    const patter = loopNoise('pink');
+    const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 250;
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1600; lp.Q.value = 0.4;
+    const pg = ctx.createGain(); pg.gain.value = 0.5;
+    patter.connect(hp).connect(lp).connect(pg).connect(out);
 
-    // the rain gets a touch lighter and heavier very slowly
-    const lfo = ctx.createOscillator(); lfo.frequency.value = 0.05;
-    const depth = ctx.createGain(); depth.gain.value = 0.03;
-    lfo.connect(depth).connect(hg.gain);
+    // the rain swells and softens very slowly
+    const lfo = ctx.createOscillator(); lfo.frequency.value = 0.04;
+    const depth = ctx.createGain(); depth.gain.value = 0.12;
+    lfo.connect(depth).connect(pg.gain);
     lfo.start();
 
-    const low = loopNoise('brown');
-    const llp = ctx.createBiquadFilter(); llp.type = 'lowpass'; llp.frequency.value = 300;
-    const lg = ctx.createGain(); lg.gain.value = 0.08;
-    low.connect(llp).connect(lg).connect(out);
+    // a shared soft filter so every drop sounds muffled, like through glass
+    const glass = ctx.createBiquadFilter(); glass.type = 'lowpass'; glass.frequency.value = 2600;
+    glass.connect(out);
 
-    // single drops: tiny bursts of filtered noise at random pitches
     const dropBuf = noiseBuffer('white');
-    let alive = true, tid;
+    let alive = true, tids = [];
+
     function drop() {
       if (!alive) return;
       const t = ctx.currentTime + 0.02;
       const src = ctx.createBufferSource(); src.buffer = dropBuf;
       const bp = ctx.createBiquadFilter(); bp.type = 'bandpass';
-      bp.frequency.value = 2500 + Math.random() * 3500; bp.Q.value = 6;
+      bp.frequency.value = 900 + Math.random() * 1800; bp.Q.value = 3;
       const g = ctx.createGain();
-      const level = 0.04 + Math.random() * 0.08;
+      const level = 0.05 + Math.random() * 0.1;
       g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(level, t + 0.004);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05 + Math.random() * 0.06);
-      const pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
-      if (pan) { pan.pan.value = Math.random() * 1.6 - 0.8; src.connect(bp).connect(g).connect(pan).connect(out); }
-      else src.connect(bp).connect(g).connect(out);
-      src.start(t, Math.random() * 3, 0.15);
-      tid = setTimeout(drop, 40 + Math.random() * 180);
+      g.gain.exponentialRampToValueAtTime(level, t + 0.003);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.03 + Math.random() * 0.05);
+      let node = src.connect(bp).connect(g);
+      if (ctx.createStereoPanner) { const pan = ctx.createStereoPanner(); pan.pan.value = Math.random() * 1.6 - 0.8; node = node.connect(pan); }
+      node.connect(glass);
+      src.start(t, Math.random() * 3, 0.1);
+      tids[0] = setTimeout(drop, 15 + Math.random() * 70);
     }
-    drop();
 
-    return () => { alive = false; clearTimeout(tid); hiss.stop(); low.stop(); lfo.stop(); };
+    function drip() {
+      // a slow, round drip, like water falling from the roof edge
+      if (!alive) return;
+      const t = ctx.currentTime + 0.02;
+      const o = ctx.createOscillator(); o.type = 'sine';
+      const f = 700 + Math.random() * 300;
+      o.frequency.setValueAtTime(f, t);
+      o.frequency.exponentialRampToValueAtTime(f * 1.6, t + 0.06);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.05, t + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+      o.connect(g).connect(glass);
+      o.start(t); o.stop(t + 0.15);
+      tids[1] = setTimeout(drip, 1500 + Math.random() * 3000);
+    }
+
+    drop();
+    tids[1] = setTimeout(drip, 1200);
+
+    return () => { alive = false; tids.forEach(clearTimeout); patter.stop(); lfo.stop(); };
   }
 
   function playWaves(out) {
