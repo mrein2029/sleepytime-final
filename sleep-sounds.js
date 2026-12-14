@@ -89,42 +89,56 @@
   }
 
   function playLullaby() {
-    const verb = reverb(4);
-    const wet = ctx.createGain(); wet.gain.value = 0.6;
-    const dry = ctx.createGain(); dry.gain.value = 0.5;
+    // A slow music-box lullaby: an original 16-bar tune in 3/4 time,
+    // with soft low notes underneath and a roomy echo.
+    const verb = reverb(3.5);
+    const wet = ctx.createGain(); wet.gain.value = 0.45;
+    const dry = ctx.createGain(); dry.gain.value = 0.6;
+    const warm = ctx.createBiquadFilter(); warm.type = 'lowpass'; warm.frequency.value = 3200;
+    warm.connect(dry); warm.connect(verb);
     verb.connect(wet).connect(master);
     dry.connect(master);
 
-    // soft pad chords underneath
-    const chords = [[220, 277.18, 329.63], [196, 246.94, 293.66], [174.61, 220, 261.63], [196, 246.94, 329.63]];
-    // gentle melody notes (A major pentatonic, up high)
-    const notes = [440, 493.88, 554.37, 659.25, 739.99, 880];
-    let step = 0, alive = true, tid;
+    const N = { G3: 196, C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F3: 174.61, A3: 220, E3: 164.81 };
+    // [note, beats]; 3 beats per bar
+    const tune = [
+      ['E5', 1], ['D5', 1], ['C5', 1],   ['G4', 2], ['E4', 1],
+      ['F4', 1], ['A4', 1], ['C5', 1],   ['B4', 3],
+      ['C5', 1], ['B4', 1], ['A4', 1],   ['G4', 2], ['E4', 1],
+      ['D4', 1], ['E4', 1], ['F4', 1],   ['E4', 3],
+      ['E5', 1], ['D5', 1], ['C5', 1],   ['G4', 2], ['A4', 1],
+      ['F4', 1], ['A4', 1], ['D5', 1],   ['C5', 3],
+      ['B4', 1], ['A4', 1], ['G4', 1],   ['F4', 2], ['D4', 1],
+      ['E4', 2], ['D4', 1],              ['C4', 3],
+    ];
+    // one low note per bar
+    const bass = ['C4', 'G3', 'F3', 'G3', 'A3', 'E3', 'F3', 'C4', 'C4', 'G3', 'F3', 'C4', 'G3', 'G3', 'C4', 'C4'];
+    const beat = 60 / 62; // slow, about 62 beats per minute
+    let alive = true, tid;
 
-    function tone(freq, start, dur, level, type) {
-      const o = ctx.createOscillator(); o.type = type; o.frequency.value = freq;
-      const e = ctx.createGain();
-      e.gain.setValueAtTime(0, start);
-      e.gain.linearRampToValueAtTime(level, start + Math.min(1.2, dur / 3));
-      e.gain.exponentialRampToValueAtTime(0.0001, start + dur);
-      o.connect(e); e.connect(dry); e.connect(verb);
-      o.start(start); o.stop(start + dur + 0.1);
+    function chime(freq, start, level, length) {
+      // music-box tone: a pure note plus quieter overtones, quick start, long fade
+      [[1, 1], [2, 0.25], [3, 0.08]].forEach(([mult, amt]) => {
+        const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = freq * mult;
+        const e = ctx.createGain();
+        e.gain.setValueAtTime(0.0001, start);
+        e.gain.exponentialRampToValueAtTime(level * amt, start + 0.008);
+        e.gain.exponentialRampToValueAtTime(0.0001, start + length / mult);
+        o.connect(e).connect(warm);
+        o.start(start); o.stop(start + length + 0.1);
+      });
     }
 
-    function bar() {
+    function phrase() {
       if (!alive) return;
-      const t = ctx.currentTime + 0.05;
-      chords[step % chords.length].forEach(f => tone(f, t, 7.5, 0.045, 'sine'));
-      for (let i = 0; i < 3; i++) {
-        if (Math.random() < 0.75) {
-          const f = notes[Math.floor(Math.random() * notes.length)];
-          tone(f, t + i * 2 + Math.random() * 0.4, 3, 0.05, 'triangle');
-        }
-      }
-      step++;
-      tid = setTimeout(bar, 6000);
+      let t = ctx.currentTime + 0.1;
+      const begin = t;
+      tune.forEach(([n, beats]) => { chime(N[n], t, 0.11, 2.6 + beats * 0.4); t += beats * beat; });
+      bass.forEach((n, i) => chime(N[n] / 2, begin + i * 3 * beat, 0.07, 3.2));
+      const total = (t - begin) + 2 * beat; // short rest before it repeats
+      tid = setTimeout(phrase, total * 1000);
     }
-    bar();
+    phrase();
 
     return () => { alive = false; clearTimeout(tid); };
   }
