@@ -623,3 +623,6 @@ body.deck .takeaway-row .card { padding: 1.5rem 1.4rem; }
 body.deck .takeaway-row .label { font-size: 0.9rem; margin-bottom: 0.75rem; }
 body.deck .takeaway-row p { font-family: "Poppins", Calibri, "Carlito", system-ui, sans-serif; font-size: 1rem; line-height: 1.65; }
 @media (max-width: 900px) { body.deck .deck-problem.takeaway-row { grid-template-columns: 1fr; } }
+
+/* ---------- presentation: bigger, bolder question headings ---------- */
+body.deck .deck-problem.intro .label { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.08em; }
