@@ -3,132 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lights Out</title>
+  <title>Final Project · Lights Out</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&family=Fredoka:wght@400;500;600;700&family=Sniglet:wght@800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Carlito:wght@400;700&family=Poppins:wght@400&family=Fredoka:wght@400;500;600;700&family=Sniglet:wght@800&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="home-page">
-  <nav class="site-nav" aria-label="Main">
-    <a href="index.html" aria-current="page">Home</a>
-    <a href="checklist.html">Checklist</a>
-    <a href="calendar.html">Calendar</a>
-  </nav>
+<body class="deck">
+  <main class="deck-main">
+    <header class="deck-head">
+      <h1>Maya Reinemann</h1>
+      <p class="deck-sub">BMIS 235 · Final Project</p>
+    </header>
 
-  <section class="problem" aria-label="Project overview">
-    <article class="card">
-      <h2 class="label">The problem</h2>
-      <p>College students are not getting enough sleep.</p>
-    </article>
-    <article class="card">
-      <h2 class="label">How I found it</h2>
-      <p>I've experienced it myself, whether it was staying up late cramming for a test or mindlessly scrolling on my phone.</p>
-    </article>
-    <article class="card">
-      <h2 class="label">What "fixed" looks like</h2>
-      <p>I would feel more awake during the day. I would get things done and be more efficient with my time.</p>
-    </article>
-  </section>
-  <main class="home">
-    <div class="hero">
-      <h1>Lights Out</h1>
-      <p class="zzz" aria-hidden="true">z z z</p>
-    </div>
-
-    <section class="tonight" aria-labelledby="tonight-title">
-      <h2 class="tonight-title" id="tonight-title">Tonight</h2>
-      <div class="tiles">
-        <a class="tile card" href="checklist.html">
-          <span class="label">Bedtime checklist</span>
-          <strong class="big" id="t-check">0 / 6</strong>
-          <span class="mini-bar" aria-hidden="true"><i id="t-check-bar"></i></span>
-          <span class="sub" id="t-check-sub">Start winding down</span>
-          <span class="go">Open checklist →</span>
-        </a>
-        <a class="tile card" href="calendar.html">
-          <span class="label">Last night's sleep</span>
-          <strong class="big" id="t-sleep">–</strong>
-          <span class="sub" id="t-sleep-sub">Not logged yet</span>
-          <span class="go" id="t-sleep-go">Log it →</span>
-        </a>
-        <a class="tile card" href="calendar.html">
-          <span class="label">Due soon</span>
-          <strong class="big due-name" id="t-due">Connect Canvas</strong>
-          <span class="sub" id="t-due-sub">See your assignments here</span>
-          <span class="go" id="t-due-go">Go to calendar →</span>
-        </a>
-      </div>
-
-      <article class="tip card">
-        <span class="tip-icon" aria-hidden="true">💡</span>
-        <div>
-          <h3 class="label">Sleep tip of the day</h3>
-          <p id="tip"></p>
-        </div>
+    <div class="deck-body">
+    <section class="deck-problem intro" aria-label="The problem">
+      <article class="card">
+        <h2 class="label">The problem</h2>
+        <p>College students are not getting enough sleep.</p>
+      </article>
+      <article class="card">
+        <h2 class="label">How I found it</h2>
+        <p>I've experienced it myself, whether it was staying up late cramming for a test or mindlessly scrolling on my phone.</p>
+      </article>
+      <article class="card">
+        <h2 class="label">What "fixed" looks like</h2>
+        <p>I would feel more awake during the day. I would get things done and be more efficient with my time.</p>
       </article>
     </section>
+
+    <section class="deck-cards" aria-label="Solution and takeaways">
+      <a class="card deck-card" href="lights-out.html">
+        <span class="deck-num">Card 1</span>
+        <span class="deck-title">The solution <span aria-hidden="true">→</span></span>
+        <span class="deck-desc">Lights Out: a bedtime checklist, a sleep calendar, and my Canvas due dates in one place.</span>
+      </a>
+      <a class="card deck-card" href="takeaways.html">
+        <span class="deck-num">Card 2</span>
+        <span class="deck-title">Takeaways <span aria-hidden="true">→</span></span>
+        <span class="deck-desc">What I learned, and what was hardest.</span>
+      </a>
+    </section>
+    </div>
   </main>
-  <p class="back-home-wrap"><a class="back-home" href="presentation.html"><span aria-hidden="true">←</span> Back to home</a></p>
   <footer>Maya Reinemann</footer>
-  <script src="sky.js"></script>
-  <script src="canvas.js"></script>
-  <script>
-    const load = (k, f) => { try { return JSON.parse(localStorage.getItem(k)) ?? f; } catch { return f; } };
-    const keyOf = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    const today = new Date();
 
-    // checklist progress (same defaults as the checklist page)
-    const DEFAULTS = ['Finish studying by 10 PM', 'Put my phone away 30 minutes before bed', 'Set my alarm',
-      'Dim the lights', 'Read or relax for 10 minutes', 'In bed by my bedtime'];
-    const items = load('sleepytime-checklist-items', null) || DEFAULTS;
-    let checks = load('sleepytime-checklist-checks', { date: '', done: [] });
-    const done = checks.date === keyOf(today) ? items.filter(t => checks.done.includes(t)).length : 0;
-    document.getElementById('t-check').textContent = `${done} / ${items.length}`;
-    document.getElementById('t-check-bar').style.width = (items.length ? done / items.length * 100 : 0) + '%';
-    document.getElementById('t-check-sub').textContent =
-      done === items.length && done > 0 ? 'All done, sweet dreams ★' : done ? 'Keep going!' : 'Start winding down';
-
-    // last night's sleep (logged on today's date)
-    const log = load('sleepytime-log', {});
-    const y = new Date(today); y.setDate(y.getDate() - 1);
-    const entry = log[keyOf(today)]?.hours != null ? log[keyOf(today)] : log[keyOf(y)];
-    if (entry && entry.hours != null) {
-      document.getElementById('t-sleep').textContent = entry.hours + ' hrs';
-      document.getElementById('t-sleep-sub').textContent =
-        entry.hours >= 8 ? 'Great night! 🌟' : entry.hours >= 6 ? 'Not bad, aim for 8' : 'Try for an earlier bedtime';
-      document.getElementById('t-sleep-go').textContent = 'See calendar →';
-    }
-
-    // next Canvas assignment
-    if (Canvas.load()) {
-      const next = Canvas.upcoming(14)[0];
-      if (next) {
-        document.getElementById('t-due').textContent = next.title;
-        document.getElementById('t-due-sub').textContent =
-          [next.course, new Date(next.due).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })].filter(Boolean).join(' · ');
-      } else {
-        document.getElementById('t-due').textContent = 'All clear 🎉';
-        document.getElementById('t-due-sub').textContent = 'Nothing due in the next 2 weeks';
-      }
-      document.getElementById('t-due-go').textContent = 'See calendar →';
-    }
-
-    // tip of the day
-    const tips = [
-      'Put your phone across the room 30 minutes before bed so you are not tempted to scroll.',
-      'Sleep helps your brain remember what you studied. A full night beats a late cram session.',
-      'Try to wake up at the same time every day, even on weekends.',
-      'Keep your room cool, dark, and quiet. Around 65°F (18°C) is ideal for most people.',
-      'Skip caffeine after about 2 PM. It can stay in your body for 6 hours or more.',
-      'If you cannot fall asleep after 20 minutes, get up and do something calm until you feel sleepy.',
-      'Dim the lights an hour before bed to tell your body it is almost time to sleep.',
-      'Start big assignments early so the night before a deadline is not an all-nighter.',
-      'A short 20-minute nap can boost your energy without making you groggy.',
-      'Write tomorrow\'s to-do list before bed so your mind can let go of it.'
-    ];
-    const dayNum = Math.floor(today / 86400000);
-    document.getElementById('tip').textContent = tips[dayNum % tips.length];
-  </script>
 </body>
 </html>

@@ -13,6 +13,11 @@ export default {
       return canvasFeed(url.searchParams.get('url'));
     }
 
+    // The presentation used to live at /presentation; it is now the front page.
+    if (url.pathname === '/presentation' || url.pathname === '/presentation.html') {
+      return Response.redirect(new URL('/', url), 301);
+    }
+
     return env.ASSETS.fetch(request);
   }
 };
