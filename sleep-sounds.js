@@ -3,7 +3,7 @@
 // sleep timer that slowly fades the sound out.
 (function () {
   const SOUNDS = [
-    { id: 'rain', label: 'Rain', icon: '🌧️' },
+    { id: 'forest', label: 'Rainforest', icon: '🌿' },
     { id: 'waves', label: 'Ocean waves', icon: '🌊' },
     { id: 'lullaby', label: 'Lullaby', icon: '🎵' },
   ];
@@ -62,52 +62,86 @@
   }
 
   // ---------- the three sounds ----------
-  function playRain(out) {
-    // Raindrops only, no static: each drop is a tiny "plip", the sound a
-    // water drop makes when it lands (a quick tone that rises in pitch and
-    // fades in a few hundredths of a second). Many quiet drops, a few closer ones.
-    const room = reverb(1.2);
-    const wet = ctx.createGain(); wet.gain.value = 0.8;
-    const dry = ctx.createGain(); dry.gain.value = 2.8;
-    const tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 5000;
-    tone.connect(dry).connect(out);
-    tone.connect(room); room.connect(wet).connect(out);
+  function playForest(out) {
+    // A calm rainforest at dusk: a soft, distant canopy of rain on leaves,
+    // crickets, and birds calling now and then from different directions.
+    const room = reverb(2.5);
+    const wet = ctx.createGain(); wet.gain.value = 1.0;
+    const dry = ctx.createGain(); dry.gain.value = 1.7;
+    const bus = ctx.createGain();
+    bus.connect(dry).connect(out);
+    bus.connect(room); room.connect(wet).connect(out);
 
-    function plip(t) {
-      const near = Math.random() < 0.12;          // a few drops land close by
-      const f0 = 900 + Math.random() * (near ? 1600 : 3200);
-      const len = 0.012 + Math.random() * (near ? 0.05 : 0.025);
-      const level = near ? 0.06 + Math.random() * 0.07 : 0.008 + Math.random() * 0.03;
+    // distant canopy: very soft and muffled, no hiss
+    const canopy = loopNoise('pink');
+    const clp = ctx.createBiquadFilter(); clp.type = 'lowpass'; clp.frequency.value = 900;
+    const chp = ctx.createBiquadFilter(); chp.type = 'highpass'; chp.frequency.value = 200;
+    const cg = ctx.createGain(); cg.gain.value = 0.35;
+    canopy.connect(chp).connect(clp).connect(cg).connect(out);
+
+    function panned(node, amount) {
+      if (!ctx.createStereoPanner) { node.connect(bus); return; }
+      const pan = ctx.createStereoPanner(); pan.pan.value = amount;
+      node.connect(pan).connect(bus);
+    }
+
+    function note(t, f1, f2, len, level, pan, vib) {
       const o = ctx.createOscillator(); o.type = 'sine';
-      o.frequency.setValueAtTime(f0, t);
-      o.frequency.exponentialRampToValueAtTime(f0 * (1.4 + Math.random() * 0.8), t + len);
+      o.frequency.setValueAtTime(f1, t);
+      o.frequency.exponentialRampToValueAtTime(f2, t + len);
+      if (vib) {
+        const v = ctx.createOscillator(); v.frequency.value = vib;
+        const vd = ctx.createGain(); vd.gain.value = f1 * 0.04;
+        v.connect(vd).connect(o.frequency); v.start(t); v.stop(t + len + 0.02);
+      }
       const g = ctx.createGain();
       g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(level, t + 0.0015);
+      g.gain.exponentialRampToValueAtTime(level, t + Math.min(0.02, len / 3));
       g.gain.exponentialRampToValueAtTime(0.0001, t + len);
-      let node = o.connect(g);
-      if (ctx.createStereoPanner) { const pan = ctx.createStereoPanner(); pan.pan.value = Math.random() * 1.8 - 0.9; node = node.connect(pan); }
-      node.connect(tone);
+      o.connect(g); panned(g, pan);
       o.start(t); o.stop(t + len + 0.02);
     }
 
-    // schedule drops a little ahead of time so they land evenly
-    let alive = true, tid, next = ctx.currentTime + 0.1, phase = 0;
-    function schedule() {
-      if (!alive) return;
-      const until = ctx.currentTime + 0.25;
-      while (next < until) {
-        plip(next);
-        // about 25–45 drops a second, drifting slowly so the rain breathes
-        phase += 0.0015;
-        const rate = 35 + 10 * Math.sin(phase);
-        next += -Math.log(1 - Math.random()) / rate;
-      }
-      tid = setTimeout(schedule, 100);
-    }
-    schedule();
+    // three kinds of birds
+    const birds = [
+      // sweet two-note whistle: "tee-oo"
+      (t, pan, lv) => { note(t, 2600, 3200, 0.18, lv, pan); note(t + 0.24, 3000, 2100, 0.3, lv * 0.9, pan); },
+      // quick trill
+      (t, pan, lv) => { const n = 5 + Math.floor(Math.random() * 6), f = 3200 + Math.random() * 1200;
+        for (let i = 0; i < n; i++) note(t + i * 0.07, f, f * 1.15, 0.05, lv * 0.7, pan); },
+      // slow, rising warble
+      (t, pan, lv) => { const f = 1700 + Math.random() * 500;
+        note(t, f, f * 1.5, 0.55, lv * 0.8, pan, 22); note(t + 0.7, f * 1.1, f * 1.7, 0.45, lv * 0.6, pan, 22); },
+    ];
 
-    return () => { alive = false; clearTimeout(tid); };
+    function cricket(t, pan) {
+      const f = 4300 + Math.random() * 400;
+      for (let i = 0; i < 3; i++) note(t + i * 0.045, f, f, 0.03, 0.012, pan);
+    }
+
+    let alive = true, tids = [];
+    function birdLoop() {
+      if (!alive) return;
+      const t = ctx.currentTime + 0.05;
+      const kind = birds[Math.floor(Math.random() * birds.length)];
+      const pan = Math.random() * 1.6 - 0.8;
+      const level = 0.015 + Math.random() * 0.03;
+      kind(t, pan, level);
+      // sometimes the same bird answers itself
+      if (Math.random() < 0.4) kind(t + 1.2 + Math.random() * 0.6, pan, level * 0.8);
+      tids[0] = setTimeout(birdLoop, 2500 + Math.random() * 5000);
+    }
+    const crickets = [Math.random() * 1.4 - 0.7, Math.random() * 1.4 - 0.7];
+    function cricketLoop() {
+      if (!alive) return;
+      const t = ctx.currentTime + 0.05;
+      crickets.forEach((pan, i) => cricket(t + i * 0.37, pan));
+      tids[1] = setTimeout(cricketLoop, 850 + Math.random() * 200);
+    }
+    tids[0] = setTimeout(birdLoop, 800);
+    cricketLoop();
+
+    return () => { alive = false; tids.forEach(clearTimeout); canopy.stop(); };
   }
 
   function playWaves(out) {
@@ -183,7 +217,7 @@
     return () => { alive = false; clearTimeout(tid); };
   }
 
-  const PLAYERS = { rain: playRain, waves: playWaves, lullaby: playLullaby };
+  const PLAYERS = { forest: playForest, waves: playWaves, lullaby: playLullaby };
 
   // ---------- controls ----------
   function fadeTo(value, seconds) {
