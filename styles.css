@@ -662,3 +662,7 @@ body.deck .deck-sub { color: #a3245a; }
 @keyframes calc-pop { from { opacity: 0; transform: translateY(6px) scale(.97); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .calc-time { animation: none; } }
 @media (max-width: 480px) { .calc-times { grid-template-columns: 1fr; } }
+.calc-tag { justify-self: center; padding: 0.1rem 0.55rem; border-radius: 999px; background: #ffd27a; color: #263a66; font: 600 0.75rem "Fredoka", sans-serif; font-style: normal; letter-spacing: 0.03em; }
+.calc-time:not(.best) { padding-top: 1.75rem; }
+.calc-key { margin: 0.7rem 0 0; font-size: 0.9rem; line-height: 1.45; color: var(--ink-soft); }
+@media (max-width: 480px) { .calc-time:not(.best) { padding-top: 0.7rem; } }
