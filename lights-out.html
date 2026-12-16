@@ -60,6 +60,18 @@
         </a>
       </div>
 
+      <article class="calc card" aria-labelledby="calc-title">
+        <h3 class="label" id="calc-title">Bedtime calculator</h3>
+        <p class="calc-intro">Waking up between sleep cycles helps you feel less groggy. Each cycle is about 90 minutes, and it takes about 15 minutes to fall asleep.</p>
+        <form class="calc-form" id="calc-form">
+          <label for="wake-time">I need to wake up at</label>
+          <input type="time" id="wake-time" value="07:30" required>
+          <button class="calc-btn" type="submit">Find my bedtime</button>
+          <button class="calc-btn ghost" type="button" id="calc-now">Going to bed now?</button>
+        </form>
+        <div id="calc-result" class="calc-result" aria-live="polite"></div>
+      </article>
+
       <article class="tip card">
         <span class="tip-icon" aria-hidden="true">💡</span>
         <div>
@@ -130,6 +142,56 @@
     ];
     const dayNum = Math.floor(today / 86400000);
     document.getElementById('tip').textContent = tips[dayNum % tips.length];
+  </script>
+
+  <script>
+    // ---- bedtime calculator: 90-minute sleep cycles + 15 minutes to fall asleep ----
+    (function () {
+      const CYCLE = 90, FALL_ASLEEP = 15;
+      const out = document.getElementById('calc-result');
+      const fmt = d => d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      const hrs = c => (c * CYCLE / 60).toString().replace('.5', '½') + ' hrs';
+
+      function show(heading, rows) {
+        out.innerHTML = '';
+        const h = document.createElement('p');
+        h.className = 'calc-head';
+        h.textContent = heading;
+        const list = document.createElement('div');
+        list.className = 'calc-times';
+        rows.forEach(r => {
+          const b = document.createElement('div');
+          b.className = 'calc-time' + (r.best ? ' best' : '');
+          const t = document.createElement('strong'); t.textContent = fmt(r.time);
+          const n = document.createElement('span'); n.textContent = r.note;
+          b.append(t, n);
+          list.append(b);
+        });
+        out.append(h, list);
+      }
+
+      document.getElementById('calc-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const [hh, mm] = document.getElementById('wake-time').value.split(':').map(Number);
+        const wake = new Date(); wake.setHours(hh, mm, 0, 0);
+        const rows = [6, 5, 4].map(c => ({
+          time: new Date(wake.getTime() - (c * CYCLE + FALL_ASLEEP) * 60000),
+          note: `${c} cycles · ${hrs(c)}`,
+          best: c >= 5
+        }));
+        show(`To wake up at ${fmt(wake)}, try to be in bed by:`, rows);
+      });
+
+      document.getElementById('calc-now').addEventListener('click', () => {
+        const now = new Date();
+        const rows = [4, 5, 6].map(c => ({
+          time: new Date(now.getTime() + (c * CYCLE + FALL_ASLEEP) * 60000),
+          note: `${c} cycles · ${hrs(c)}`,
+          best: c >= 5
+        }));
+        show('If you go to bed now, set your alarm for:', rows);
+      });
+    })();
   </script>
 </body>
 </html>
