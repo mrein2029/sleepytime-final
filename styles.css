@@ -634,3 +634,4 @@ body.deck .worked-grid { display: grid; grid-template-columns: repeat(auto-fit, 
 body.deck .worked-grid article { padding-left: 1.1rem; border-left: 3px solid #000; text-align: left; }
 body.deck .worked-grid .label { font-family: Calibri, "Carlito", system-ui, sans-serif; font-size: 1.15rem; font-weight: 800; letter-spacing: 0.08em; color: #a3245a; margin: 0 0 0.6rem; }
 body.deck .worked-grid p { margin: 0; font-family: "Poppins", Calibri, "Carlito", system-ui, sans-serif; font-size: 1.05rem; line-height: 1.6; color: #111; }
+body.deck .deck-sub { color: #a3245a; }
