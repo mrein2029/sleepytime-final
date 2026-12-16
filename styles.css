@@ -666,3 +666,13 @@ body.deck .deck-sub { color: #a3245a; }
 .calc-time:not(.best) { padding-top: 1.75rem; }
 .calc-key { margin: 0.7rem 0 0; font-size: 0.9rem; line-height: 1.45; color: var(--ink-soft); }
 @media (max-width: 480px) { .calc-time:not(.best) { padding-top: 0.7rem; } }
+
+/* calculator results: plain text, not button-like */
+.calc-times { gap: 0; }
+.calc-time, .calc-time:not(.best) { padding: 0.2rem 0.5rem; background: none; border: 0; border-radius: 0; cursor: default; }
+.calc-time + .calc-time { border-left: 1px solid rgba(38, 48, 90, .2); }
+.calc-time strong { font-size: 1.5rem; }
+@media (max-width: 480px) {
+  .calc-time + .calc-time { border-left: 0; border-top: 1px solid rgba(38, 48, 90, .2); }
+  .calc-time, .calc-time:not(.best) { padding: 0.6rem 0.5rem; }
+}

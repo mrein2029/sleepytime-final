@@ -161,20 +161,13 @@
         list.className = 'calc-times';
         rows.forEach(r => {
           const b = document.createElement('div');
-          b.className = 'calc-time' + (r.best ? ' best' : '');
+          b.className = 'calc-time';
           const t = document.createElement('strong'); t.textContent = fmt(r.time);
           const n = document.createElement('span'); n.textContent = r.note;
-          if (r.best) {
-            const tag = document.createElement('em'); tag.className = 'calc-tag'; tag.textContent = '★ Recommended';
-            b.append(tag);
-          }
           b.append(t, n);
           list.append(b);
         });
-        const key = document.createElement('p');
-        key.className = 'calc-key';
-        key.textContent = '★ Recommended times give you 7½ to 9 hours of sleep, which is what most college students need. 6 hours is the shortest option.';
-        out.append(h, list, key);
+        out.append(h, list);
       }
 
       document.getElementById('calc-form').addEventListener('submit', e => {
