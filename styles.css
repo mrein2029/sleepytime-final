@@ -676,3 +676,19 @@ body.deck .deck-sub { color: #a3245a; }
   .calc-time + .calc-time { border-left: 0; border-top: 1px solid rgba(38, 48, 90, .2); }
   .calc-time, .calc-time:not(.best) { padding: 0.6rem 0.5rem; }
 }
+
+/* ---------- calendar: Swedish coast painting as the background ---------- */
+body.calendar-page { background: #3d5a92; }
+body.calendar-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(20, 30, 70, .25) 0%, rgba(20, 30, 70, .05) 40%, rgba(20, 30, 70, .3) 100%),
+    url("sweden.svg") center 55% / cover no-repeat;
+}
+body.calendar-page main.tool h1 { color: #fff6e4; text-shadow: 0 2px 14px rgba(20, 20, 50, .75); }
+body.calendar-page .intro { color: #fff6e4; text-shadow: 0 1px 8px rgba(20, 20, 50, .85); }
+body.calendar-page footer { color: #f3e6d0; border-top-color: rgba(255, 236, 210, .35); background: rgba(20, 30, 70, .45); }
